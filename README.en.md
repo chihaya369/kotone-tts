@@ -1,6 +1,6 @@
 [Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab)
 
-Use **English** or **日本語** at the top to change the interface language. Speech output is Japanese. For offline use, open index.html from the extracted ZIP. Kotone-Studio.html keeps the classic synthesis engine and includes the bilingual audio guide. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
+Use **English** or **日本語** at the top to change the interface language. Speech output is Japanese. For offline use, open index.html from the extracted ZIP. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
 
 <h1>
   <picture>

@@ -7,7 +7,7 @@
 
 [音声スタジオ](https://chihaya369.github.io/kotone-tts/)　／　[研究・電子工作](https://chihaya369.github.io/kotone-tts/#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)　／　[English ↓](#english)
 
-オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。[従来版](Kotone-Studio.html) も利用できます。合成処理は従来のまま、表示と内蔵の図解を日英対応にしました。
+オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。
 
 **Kotone-TTS（ことね）で、日本語を話す小さな道具を作ろう。** ESP32-S3 向けの合成エンジンと6人分の声で **約57.9 KB**。発音どおりのかなから、16 kHz の音声を端末内で合成します。
 
@@ -124,7 +124,7 @@ Kotone-TTS 独自部分は [MIT](LICENSE) です。コードとモデルの改�
 
 ### Try a Japanese sentence
 
-Use **English** or **日本語** at the top to switch the interface. Both versions synthesize Japanese speech. To try it offline, select **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome. Text and audio stay on your device.
+Use **English** or **日本語** at the top to switch the interface. Speech output is Japanese. To try it offline, select **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome. Text and audio stay on your device.
 
 1. Pick a voice in **Studio**. Paste `今日は晴れです。` (“It’s sunny today.”) into **Japanese text**.
 2. Press **Play voice** to listen, or **Play all six** to hear the same sentence in all six voices.

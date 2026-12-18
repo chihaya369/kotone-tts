@@ -16,7 +16,7 @@ def offline_html():
 
 
 if __name__ == "__main__":
-    target = root / "build/Kotone-Studio.html"
+    target = root / "build/Kotone-TTS-Offline.html"
     target.parent.mkdir(exist_ok=True)
     target.write_bytes(offline_html().encode("utf-8"))
     print(target.name, target.stat().st_size, "bytes")

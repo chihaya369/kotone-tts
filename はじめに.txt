@@ -43,5 +43,4 @@ Studio and Research & Hardware both synthesize Japanese. Enter 今日は晴れ�
 and choose Play voice, or choose Welcome and Play all six to compare the voices.
 Save WAV exports 16 kHz mono audio. Voice kit (ZIP) exports C++17 source.
 Open docs/guide.html for ten illustrated pages with English translations of the audio.
-Kotone-Studio.html keeps the classic engine with an embedded bilingual guide.
 See README.en.md for the CLI, M5StickS3, training and license information.

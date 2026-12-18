@@ -423,13 +423,16 @@ loadCast();list();update();
 // The single-file edition carries the same guide as the hosted edition.
 const embeddedGuide=$('embeddedGuide');
 if(embeddedGuide){
- const guide=$('bookLink');
- guide.hidden=false;
+ $('bookLink').hidden=false;
  let link='';
- guide.addEventListener('click',()=>{
-  if(!link)link=URL.createObjectURL(new Blob([Uint8Array.from(atob(embeddedGuide.textContent),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
-  guide.href=link+'#lang='+document.documentElement.lang;
- });
+ for(const guide of document.querySelectorAll('a[href="docs/guide.html"]')){
+  guide.target='_blank';
+  guide.rel='noopener noreferrer';
+  guide.addEventListener('click',()=>{
+   if(!link)link=URL.createObjectURL(new Blob([Uint8Array.from(atob(embeddedGuide.textContent),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
+   guide.href=link+'#lang='+document.documentElement.lang;
+  });
+ }
 }else if(location.protocol==='file:' && location.pathname.endsWith('/index.html')){
  $('bookLink').hidden=false;
 }

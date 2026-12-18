@@ -270,10 +270,6 @@
   "柴犬の郵便屋": "Shiba mail carrier",
   "冒頭の試聴が終わりました。": "Short preview complete.",
   "半音": "st",
-  "短い文は、読みを入力すると再生前にも波形を確認できます。入力と変換後の読みはそれぞれ2,000字までです。長文は自動で区切ります。一部の漢字や数字に対応しています。名前や読みが違うときはかなで入力してください。シードは1〜9999です。Ctrl または ⌘ と Enter で再生、Esc で停止できます。": "The classic version supports some numbers and kanji. For reliable pronunciation use kana. Both text and readings can contain up to 2,000 characters. Long passages split automatically. Short passages show a waveform before playback. Seeds run from 1 to 9999. Use Ctrl or ⌘ with Enter to play and Esc to stop.",
-  "Kotone-TTS　0.9.3 β　｜　ちはや（chihaya369）": "Kotone-TTS　0.9.3 β　｜　Chihaya (chihaya369)",
-  "好きな言葉をかなで入力してください": "Enter Japanese in kana",
-  "読みたい言葉をひらがなかカタカナで入力してください。": "Enter Japanese in hiragana or katakana.",
   "1人分の声データを作成できませんでした。": "Could not generate the voice data.",
   "組み込み用キットのデータが壊れています。": "The embedded kit is damaged."
 }

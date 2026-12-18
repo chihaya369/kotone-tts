@@ -140,7 +140,7 @@ node docs/build-images.cjs --square
 
 ## 図解とスタジオを1つにまとめる
 
-ルートで次のコマンドを実行します。生成した `build/Kotone-Studio.html` は単独で動きます。「音声付き図解」を押すと、内蔵した図解帖を別タブで開きます。軽いウェブ版は引き続き `index.html` から `docs/guide.html` に移動します。
+ルートで次のコマンドを実行します。生成した `build/Kotone-TTS-Offline.html` は単独で動きます。「音声付き図解」を押すと、内蔵した図解帖を別タブで開きます。軽いウェブ版は引き続き `index.html` から `docs/guide.html` に移動します。
 
 ```sh
 python3 studio/build.py
@@ -200,4 +200,4 @@ python3 studio/offline.py
 
 Use the Node.js, Chrome, Playwright and sharp setup listed above. Run `node docs/build-images.cjs --en` for English and omit the flag for Japanese. Inspect the rendered figures under build/art/images-en and build/art/images. Copy approved PNGs into docs/images/en and docs/images respectively. The Studio screenshots use the matching language. The board illustration shows the actual Japanese display.
 
-Run `python studio/build.py`, `node docs/build-guide.cjs` and `python studio/offline.py` to build the website, standalone guide and all-in-one package. Use `python studio/classic.py` to refresh the language controls and guide in the classic edition while retaining its original speech engine. Run `node checks/test-guide.cjs` to check both languages and the audio controls.
+Run `python studio/build.py`, `node docs/build-guide.cjs` and `python studio/offline.py` to build the website, standalone guide and all-in-one package. Run `node checks/test-guide.cjs build/Kotone-TTS-Offline.html` to check the website and the generated file in both languages.

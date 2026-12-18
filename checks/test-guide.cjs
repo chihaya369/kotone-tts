@@ -1,5 +1,5 @@
 'use strict';
-// Offline, muted checks for both guides and the original single-file Studio.
+// Optionally pass the path produced by studio/offline.py to test the bundled guide.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
@@ -51,12 +51,19 @@ const url=f=>pathToFileURL(path.resolve(__dirname,'..',f)).href;
   await p.click('#language');assert.equal(await p.getAttribute('html','lang'),'ja');
   assert.equal(await p.evaluate(()=>player.paused),false);
   await p.click('#stop');
-  for(const file of ['index.html','Kotone-Studio.html']){
-   await p.goto(url(file)+'?lang=en');
-   const [guide]=await Promise.all([p.waitForEvent('popup'),p.click('#bookLink')]);
-   await guide.waitForSelector('#plate');
-   assert.equal(await guide.getAttribute('html','lang'),'en');
-   await guide.close();
+  for(const file of ['index.html',...process.argv.slice(2)]){
+   const bundled=file!=='index.html';
+   for(const lang of ['ja','en']){
+    await p.goto(url(file)+'?lang='+lang);
+    for(const selector of bundled?['#bookLink','#papers a[href^="docs/guide.html"]']:['#bookLink']){
+     if(selector!=='#bookLink')await p.click('#toLab');
+     const [guide]=await Promise.all([p.waitForEvent('popup'),p.click(selector)]);
+     await guide.waitForSelector('#plate');
+     assert.equal(await guide.getAttribute('html','lang'),lang);
+     assert.equal(guide.url().startsWith('blob:'),bundled);
+     await guide.close();
+    }
+   }
   }
   assert.deepEqual(errors,[]);
   console.log('Guide OK · 20 diagrams, zoom, all samples, language switch during playback, offline links');
