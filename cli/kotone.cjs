@@ -21,7 +21,18 @@ const HELP = `ことね ｜ 6人の声で文章を読み、WAVに保存します
 声は --voice 1〜6、--code K6の声コード、--json 声ファイルのうち1つ。
   1 りん（既定）  2 こはる  3 さよ  4 いぶき  5 しぐれ  6 くるり
 --seed 1〜9999 でシードを指定。省略時は声設定の値、標準の6人は4609です。
---out には新しい .wav ファイル名を指定。既存のファイルは保護します。`;
+--out には新しい .wav ファイル名を指定。既存のファイルは保護します。
+
+English · Kotone reads Japanese text in six voices and saves a WAV file.
+
+  node cli/kotone.cjs --voice 2 --text "おかえり。" --out welcome.wav
+  node cli/kotone.cjs --file story.txt --seed 1234 --out story.wav
+
+Use either --text or --file. Use --file - to read UTF-8 from standard input.
+Choose one of --voice 1–6, --code K6-… or --json followed by a voice file.
+  1 Rin (default)  2 Koharu  3 Sayo  4 Ibuki  5 Shigure  6 Kururi
+Optional --seed 1–9999 overrides the preset seed (4609 for built-in voices).
+Use --out with a new .wav filename. Existing files are never overwritten.`;
 
 function options(args) {
   const opt = Object.create(null);

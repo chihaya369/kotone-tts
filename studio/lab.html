@@ -12,10 +12,12 @@
 <p class="desc">ESP32-S3 上で、かなから音声波形を生成する C++17 エンジンです。6人分の声を含めて約57.9&nbsp;KB。時計の時刻案内やロボットの応答を、通信なしで合成できます。</p>
 <a class="go" href="#startLab">実装を試す <span>↓</span></a><a href="#top">声を調整する →</a></div>
 <div class="box"><div class="lineup"><label for="benchText">ブラウザで合成</label><select id="benchVoice" aria-label="試聴する声"><option>01　りん</option><option>02　こはる</option><option>03　さよ</option><option>04　いぶき</option><option>05　しぐれ</option><option>06　くるり</option></select></div>
+<div class="appHint" hidden>アプリ内で音が出ない、または保存できない場合は、入力文をコピーしてからメニューでSafariかChromeを開いてください。</div>
 <textarea id="benchText" rows="2" maxlength="2000">現在の温度は23度、湿度は50%です。</textarea>
 <div id="pronounce" aria-live="polite"></div>
 <div class="scope"><div class="lineup"><span>PCM / 16 kHz</span><span id="duration">MONO</span></div><canvas width="940" height="170" id="signal" aria-label="合成波形"></canvas><div id="elapsed" role="status">ブラウザでの合成時間を測ります</div></div>
 <div class="lineup"><button id="renderSpeech">▶　合成して聴く</button><a id="benchSave" hidden>WAVを保存 ↓</a></div>
+<div class="saveNotice" id="benchNotice" role="status"></div>
 <p class="notes">漢字の読みは推定です。例　日本橋《にっぽんばし》<br>入力文と音声は端末内で処理します。</p></div>
 </div>
 <div class="figures" id="metrics">

@@ -30,7 +30,9 @@
 1. [Kotone Nano Studio](https://chihaya369.github.io/kotone-tts/) を開きます。オフラインなら ZIP を展開し、ルートの **index.html** を PC の Chrome で開きます。ファイルはこの1枚で動きます。
 2. 「決め台詞」→「6人を聴き比べる」。次は「おかえり」を選んで、同じ言葉で声の違いを聴いてみてください。
 3. 「おはちわ！ きょうわ、なにしてあそぶ？」など、好きな言葉を入れて「この声を聴く」。再生せずに「WAV保存」を押すこともできます。
-4. 「声ガチャ」で別の声を探したり、「混ぜる声」で2人の声を掛け合わせたりできます。ウェブ版では「この声のリンクをコピー」で共有できます。声の設定だけを渡し、名前や台詞は含めません。
+4. 「声ガチャ」で別の声を探したり、「混ぜる声」で2人の声を掛け合わせたりできます。ウェブ版では「この声のリンクをコピー」で共有できます。英語表示からは英語で開く声リンクを作れます。名前や台詞は含めません。
+
+**スマホでの保存**　「WAV保存」のあとに「ダウンロード」か、対応端末では「共有・保存」を押します。アプリ内で再生・保存できない場合は、入力文と声コードを控えてSafariかChromeで開いてください。LINEのトークには[外部ブラウザで開くリンク](https://chihaya369.github.io/kotone-tts/?openExternalBrowser=1)が便利です。
 
 ![声をつくる画面。りんを選んで、こはるを45%混ぜた声の設定例](docs/images/04-mix.png)
 
@@ -130,6 +132,8 @@ Use **English** or **日本語** at the top to switch the interface. Speech outp
 2. Press **Play voice** to listen, or **Play all six** to hear the same sentence in all six voices.
 3. Use **Blend with** to blend in a second voice. Adjust the pitch and speed, then press **Save WAV** to save a 16 kHz, 16-bit mono WAV file.
 4. Open **Research & Hardware** to inspect the waveform and measure synthesis time in your browser. The M5StickS3 measurements appear separately below the demo.
+
+**On a phone**, tap **Save WAV** and then **Download** or **Share or save** if available. Some in-app browsers block playback or saving. Copy the text and voice code before switching to Safari or Chrome. When sharing in a LINE chat, use [this external browser link](https://chihaya369.github.io/kotone-tts/?lang=en&openExternalBrowser=1).
 
 The browser and CLI use a local dictionary with 73,644 reading entries plus project-specific rules. If a name is misread, specify the reading directly, as in `日本橋《にっぽんばし》`. The input and the resulting reading can each contain up to 2,000 UTF-16 code units. The embedded engine takes phonetic kana, so the dictionary stays off the microcontroller.
 

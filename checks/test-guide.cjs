@@ -63,6 +63,19 @@ const url=f=>pathToFileURL(path.resolve(__dirname,'..',f)).href;
      assert.equal(guide.url().startsWith('blob:'),bundled);
      await guide.close();
     }
+    if(bundled){
+     const links=p.locator('#lab [data-offline]');
+     assert.equal(await links.count(),10);
+     for(const a of await links.all()){
+      await a.click();
+      const key=await a.getAttribute('data-offline');
+      const raw=require('node:fs').readFileSync(key,'utf8').replace(/\r\n/g,'\n');
+      const shown=await p.textContent('#offlineDoc pre');
+      assert.equal(shown,lang==='en'&&raw.includes('\n## English\n')?raw.slice(raw.indexOf('\n## English\n')+1):raw);
+      assert.equal(await p.getAttribute('#offlineDoc a','download'),path.basename(key));
+      await p.click('#offlineDoc button');
+     }
+    }
    }
   }
   assert.deepEqual(errors,[]);

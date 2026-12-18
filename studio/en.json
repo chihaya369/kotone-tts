@@ -126,7 +126,6 @@
   "短い文は、読みを入力すると再生前にも波形を確認できます。入力と変換後の読みはそれぞれ2,000字までです。長文は自動で区切ります。漢字の読みは端末内の辞書で推定します。名前や読みが違うときは「日本橋《にっぽんばし》」のように指定できます。シードは1〜9999です。Ctrl または ⌘ と Enter で再生、Esc で停止できます。": "Short passages show a waveform before playback. The text and its reading can each contain up to 2,000 characters. Long passages split automatically. A local dictionary estimates kanji readings. Correct a name or place with 日本橋《にっぽんばし》. Seeds range from 1 to 9999. Press Ctrl or ⌘ with Enter to play and Esc to stop.",
   "声コードは名前・文章を含まない設定です。声を編集すると自動で更新されます。受け取ったコードを枠に貼り付けて「適用」を押すと、その設定で試聴できます。": "The voice code updates as you edit. It contains only the settings. Paste a code and select Apply to preview it.",
   "例文や決め台詞に切り替えたときは「入力文に戻す」で直前の文章に戻れます。文章はページを閉じると消えます。大切な原稿は別に保存してください。": "After trying an example or signature line, select Restore draft to recover your last text. Save important drafts elsewhere before closing this page.",
-  "WAV・声ファイル・M5用データは保存先を選んで保存します。保存画面が開かないブラウザでは、ダウンロード一覧を確認してください。": "Choose a destination for WAV files, voice files and M5 data. If no dialog opens, check your browser’s downloads.",
   "ウェブ版の「この声のリンクをコピー」で、選んだ声を共有できます。リンクには声の設定だけが入り、名前や入力文は含まれません。ファイルを直接開いた場合は声コードを使ってください。": "On the website, select Copy voice link to share the settings without the name or text. When working offline, share a voice code.",
   "お気に入りはこのブラウザ内に最大24件。ファイルの移動やブラウザの設定で消える場合があります。声ファイル（JSON）には名前と声の設定だけが入り、入力文や録音は含みません。同じ6人版で読み込めます。声コードは K6 から始まります。以前の3人版の声コードとファイルは3人版で開いてください。": "This browser stores up to 24 favorites. Moving files or changing browser settings can remove them. JSON files store the voice name and settings only. Open them in the six-voice edition. Codes start with K6. Use the older three-voice edition for its own files and codes.",
   "「モデル一式を保存（ZIP）」では、選んだ1人分の声とシード、共通の重み、合成エンジン、C++17 のサンプルをまとめて保存できます。展開したら README.md を開いてください。声 ID は 0 です。名前や入力文は含みません。M5 本体に転送するには、基板に合わせた出力処理とビルド、書き込みが必要です。": "Voice kit (ZIP) bundles one voice, its seed, shared weights, the synthesis engine and a C++17 example. Extract it and open README.md. The voice ID is 0. The kit omits your name and text. To run it on M5 hardware, implement audio output for your board, build the firmware and flash it.",
@@ -271,5 +270,13 @@
   "冒頭の試聴が終わりました。": "Short preview complete.",
   "半音": "st",
   "1人分の声データを作成できませんでした。": "Could not generate the voice data.",
-  "組み込み用キットのデータが壊れています。": "The embedded kit is damaged."
+  "組み込み用キットのデータが壊れています。": "The embedded kit is damaged.",
+  "スマホでは「WAV保存」のあとに「共有・保存」または「ダウンロード」を押します。アプリ内で保存できない場合は、入力文と声コードを控えてSafariかChromeで開き直してください。": "On a phone, tap Save WAV, then Share or save (if available) or Download. If the app blocks saving, keep a copy of the text and voice code and reopen the page in Safari or Chrome.",
+  "アプリ内で音が出ない、または保存できない場合は、入力文をコピーしてからメニューでSafariかChromeを開いてください。": "If playback or saving fails in this app, copy the text and use the menu to open this page in Safari or Chrome.",
+  "再生できません。「WAV保存」から音声を作成できます。": "Playback unavailable. Use Save WAV to generate audio.",
+  "共有・保存": "Share or save",
+  "ダウンロード": "Download",
+  "共有をキャンセルしました。": "Sharing canceled.",
+  "共有できませんでした。ダウンロードをお試しください。": "Sharing failed. Try Download.",
+  "保存できないときは、入力文を控えてSafariかChromeで開き直してください。": "If saving fails, copy the text and reopen this page in Safari or Chrome."
 }

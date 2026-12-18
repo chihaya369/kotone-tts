@@ -17,13 +17,15 @@ Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://
 
 [Try the voice studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
 
-![The six voices of Kotone Nano Studio](docs/studio.png)
+![The six voices of Kotone Nano Studio](docs/studio-en.png)
 
 [Illustrated walkthrough · 10 diagrams](docs/GALLERY.md#english) · [Interactive audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en)
 
 ## Say something
 
-Open `index.html` locally in Chrome or use the web demo. Pick a character, type `おかえり。きょうも、おつかれさま！` and press **Play voice** to listen. **Save WAV** exports a 16 kHz, 16-bit mono WAV even before playback. **New voice** randomizes the voice. **New seed** changes only its prosody seed. The hosted version can copy a link to the selected voice. The link encodes the recipe without the name or text.
+Open `index.html` locally in Chrome or use the web demo. Pick a character, type `おかえり。きょうも、おつかれさま！` and press **Play voice** to listen. **Save WAV** exports a 16 kHz, 16-bit mono WAV even before playback. **New voice** randomizes the voice. **New seed** changes only its prosody seed. The hosted version can copy a link to the selected voice. The link includes the recipe and keeps the English interface. It omits the name and text.
+
+**On a phone**, tap **Save WAV** and then **Download** or **Share or save** if available. Some in-app browsers block playback or saving. Copy the text and voice code before switching to Safari or Chrome. When sharing in a LINE chat, use [this external browser link](https://chihaya369.github.io/kotone-tts/?lang=en&openExternalBrowser=1).
 
 The six voices belong to spirits of everyday objects. In CLI order they are Rin (bell), Koharu (teapot), Sayo (lamp), Ibuki (drum), Shigure (key) and Kururi (spinning top). Sayo whispers. C++ uses zero-based IDs 0–5, the CLI uses 1–6.
 

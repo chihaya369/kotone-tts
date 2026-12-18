@@ -141,6 +141,11 @@ progress::-webkit-progress-bar{background:#f5eee0}progress::-webkit-progress-val
 #save:hover,#makeWav:hover:not(:disabled){text-decoration:underline}
 .saveNotice:not(:empty){padding:7px 0 0;font-size:12px;color:#564733}
 .saveNotice a{margin-left:6px}
+.appHint,.saveNotice .help{font-size:13px;line-height:1.6;color:#655032;background:#fff5df;border-radius:6px;padding:8px 10px;margin:8px 0}
+.saveNotice .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.saveNotice .actions a,.saveNotice .actions button{font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:6px 12px;margin:0}
+.saveNotice audio{display:block;width:100%;min-width:0;height:45px}
+.saveNotice{overflow-wrap:anywhere;scroll-margin-block:24px 92px}
 .tune,.listen{align-self:stretch}
 .mixbox{padding:10px 15px;border-radius:10px;background:var(--pale);font-size:13px;font-weight:600}
 .mixbox select{width:min(49%,180px);padding:3px 9px;font-weight:500;min-height:32px;border-color:#d9cfbd}

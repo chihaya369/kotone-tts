@@ -3,9 +3,34 @@ const save=$('save'),stop=$('stop'),state=$('state'),prog=$('progress'),words=$(
 const {original,clean,header}=KotoneRecipe,options=[['pitch','高さ','低い ↔ 高い',-5,5,' 半音'],['res','響き','太い ↔ 細い',-12,12,'%'],['color','明るさ','柔らか ↔ 鮮明',-100,100,''],['speed','速さ','遅い ↔ 速い',75,125,'%'],['expression','抑揚','控えめ ↔ 豊か',35,150,'%']];
 let wavBlob=null;
 let current=original(),undo=[],favorites=[],key='kotone.tsukumo.voices.1',bufferUrl='',source=null,audioContext=null,token=0,frame=0,stopped=null,playing=false,reading='',last=null,signature=true;
-const info=(msg,err=false)=>{$('msg').textContent=msg;$('msg').classList.toggle('bad',err)};
+// Render user text as data, even when it exactly matches a translated UI label.
+function label(el,render){
+ el.setAttribute('data-literal','');
+ el.renderLabel=()=>render(document.documentElement.lang==='en',window.kotoneLabel||String);
+ el.renderLabel();
+}
+function profileText(el,c,key){
+ el.toggleAttribute('data-literal',!!c.custom);
+ el.textContent=c[key];
+}
+const info=(msg,err=false)=>{const node=$('msg');node.removeAttribute('data-literal');node.renderLabel=null;node.textContent=msg;$('msg').classList.toggle('bad',err)};
 const say=(msg,err=false)=>{state.textContent=msg;state.classList.toggle('bad',err)};
-const title=(r)=>r.name.trim()||(!r.mix?cast[r.base].name:r.mix===100?cast[r.other].name:cast[r.base].name+' × '+cast[r.other].name);
+const displayName=(c,t)=>c.custom?c.name:t(c.name);
+function title(r,t=String){
+ const a=displayName(cast[r.base],t),b=displayName(cast[r.other],t);
+ return r.name.trim()||(!r.mix?a:r.mix===100?b:a+' × '+b);
+}
+function voiceInfo(r,added=false){
+ info('');
+ label($('msg'),(en,t)=>{
+  const n=title(r,t);
+  $('msg').textContent=en?(added?'Added “'+n+'” to favorites.':'Opened “'+n+'”.'):'「'+n+'」'+(added?'をお気に入りに追加しました。':'を開きました。');
+ });
+}
+function role(c,en,t){
+ if(c.isOld)return t(c.role);
+ return c.custom?c.object+(en?' spirit':'のつくも神'):t(c.object+'のつくも神');
+}
 function saveLocal(){
  try{localStorage.setItem(key,JSON.stringify(favorites))}catch{info('このブラウザでは記録できません。声ファイルを保存してください。',true)}
 }
@@ -18,7 +43,7 @@ function avatar(r,mouth=0,blink=false){
  if(playing)portrait(cards[k].querySelector('canvas'),cast[k],'happy',mouth,blink);
 }
 function face(r,action=''){
- avatar(r);$('now').toggleAttribute('data-literal',!!r.name.trim());$('now').textContent=title(r);
+ avatar(r);label($('now'),(en,t)=>$('now').textContent=title(r,t));
  $('recipeName').textContent=(action||'試聴')+'　·　シード '+r.seed;
 }
 const cards=cast.map((c,i)=>{
@@ -49,10 +74,15 @@ function loadCast(){
   let def=standard[i];
   Object.assign(c,def,oldView?{...def.legacy,object:'元の設定',quote:def.legacy.line,story:def.legacy.role}:overrides[i]||{});
   c.isOld=oldView;
-  let b=cards[i];b.querySelector('b').textContent=c.name;
-  b.querySelector('small').textContent=oldView?c.role:c.object+'のつくも神';
-  b.title=c.name+'　'+(oldView?c.role:c.object+'のつくも神')+'　'+c.type;
-  b.setAttribute('aria-label', b.title+'を聴く');
+  c.custom=!oldView&&!!overrides[i];
+  const b=cards[i];
+  label(b,(en,t)=>{
+   const n=displayName(c,t),desc=role(c,en,t);
+   b.querySelector('b').textContent=n;b.querySelector('small').textContent=desc;
+   b.querySelector('em').textContent=t(c.type);
+   b.title=[n,desc,t(c.type)].join(en?' · ':'　');
+   b.setAttribute('aria-label',en?'Play '+b.title:b.title+'を聴く');
+  });
   portrait(b.querySelector('canvas'),c)
  });
  $('old').textContent=oldView?'つくも神に戻す':'以前のキャラに切り替える';
@@ -62,7 +92,7 @@ function loadCast(){
 function highlights(index){
  const caption=$('followName');
  caption.hidden=index<0||!signature;
- caption.textContent=caption.hidden?'':cast[index].name+'　「'+cast[index].quote+'」';
+ label(caption,(en,t)=>caption.textContent=caption.hidden?'':displayName(cast[index],t)+'　「'+cast[index].quote+'」');
  cards.forEach((b,k)=>{
   b.classList.toggle('singing',k===index);
   portrait(b.querySelector('canvas'),cast[k]);
@@ -72,9 +102,9 @@ function highlights(index){
 }
 function describe(){
  const c=cast[current.base];
- $('profileName').textContent=c.name;portrait($('profilePic'),c);
- $('object').textContent=c.isOld?'元の設定':c.object+'のつくも神';
- $('charName').textContent=c.name;$('who').textContent=c.type;$('story').textContent=c.story;
+ profileText($('profileName'),c,'name');portrait($('profilePic'),c);
+ label($('object'),(en,t)=>$('object').textContent=c.isOld?t('元の設定'):role(c,en,t));
+ profileText($('charName'),c,'name');$('who').textContent=c.type;profileText($('story'),c,'story');
  $('quote').textContent='「'+c.quote+'」';$('form').hidden=true
 }
 $('old').onclick=()=>{cancel();oldView=!oldView;loadCast();list();update()};
@@ -131,6 +161,8 @@ function values(){
   $(k).value=current[k];paintRange($(k));$(k+'Out').textContent=(min<0&&current[k]>0?'+':'')+current[k]+u;
  }
  $('mix').value=current.mix;paintRange($('mix'));
+ $('left').toggleAttribute('data-literal',cast[current.base].custom);
+ $('right').toggleAttribute('data-literal',cast[current.other].custom);
  $('left').textContent=cast[current.base].name+' '+(100-current.mix)+'%';
  $('right').textContent=cast[current.other].name+' '+current.mix+'%';
  $('back').disabled=!undo.length;
@@ -154,7 +186,7 @@ function update(){
  describe();
  cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current.base)));
  $('other').replaceChildren();
- cast.forEach((c,i)=>{if(i!==current.base)$('other').add(new Option(c.name,i))});
+ cast.forEach((c,i)=>{if(i!==current.base){const opt=new Option(c.name,i);opt.toggleAttribute('data-literal',c.custom);$('other').add(opt)}});
  $('other').value=current.other;$('seed').value=current.seed;$('nickname').value=current.name;
  if(signature)words.value=cast[current.base].quote;
  values();edited();
@@ -241,8 +273,9 @@ function refreshDock(){
 addEventListener('scroll',refreshDock,{passive:true});
 if(window.ResizeObserver)new ResizeObserver(refreshDock).observe($('listen'));
 addEventListener('resize',dock);
-function cancel(){
+function cancel(keepPreview=false){
  clearTimeout(previewTimer);highlights(-1);++token;cancelVoice();cancelAnimationFrame(frame);playing=false;
+ if(keepPreview!==true)$('wavNotice').querySelector('audio')?.pause();
  if(source){source.onended=null;source.stop();source.disconnect();source=null}
  if(stopped)stopped();stopped=null;stopControl(false);stop.disabled=true;prog.value=0;face(current);dock()
 }
@@ -252,12 +285,16 @@ async function play(mode){
  if(!reading||!validSeed())return;
  cancel();clearFile();last=null;wave();const id=token, r=clean(current);
  const arr=mode==='all'?cast.map((_,k)=>original(k)):mode==='compare'?[original(r.base),r]:[r];
+ const requestedPlayback=mode==='main';
  const baseReading=mode==='main'||mode==='export'?reading:kotonePreview(reading),short=baseReading!==reading;
  playing=true;stopControl(true,mode==='all');stop.disabled=false;dock();
  try{
   if(mode!=='export'){
-   audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
-   await audioContext.resume();if(id!==token)return;
+   audioContext=await resumeAudio(audioContext);if(id!==token)return;
+   if(!audioContext){
+    if(mode!=='main')throw Error('再生できません。「WAV保存」から音声を作成できます。');
+    mode='export';
+   }
   }
   for(let j=0;j<arr.length;j++){
    let x=arr[j],what=mode==='all'?(j+1)+' / '+cast.length:mode==='compare'?(j?'いまの声':'元の声'):'試聴';
@@ -270,7 +307,7 @@ async function play(mode){
    if(mode==='export'){
     playing=false;stopControl(false);stop.disabled=true;prog.value=0;wave(pcm);face(current);dock();
     say('WAV作成完了　'+(pcm.length/16000).toFixed(2)+' 秒');
-    await exportFile(wavBlob,save.download,'WAV音声','wavNotice');
+    await exportFile(wavBlob,save.download,'WAV音声','wavNotice',requestedPlayback);
     return;
    }
    if(mode!=='all')cards[character(x)].classList.add('singing');
@@ -310,9 +347,12 @@ function list(){
  const root=$('list');root.replaceChildren();
  for(const r of favorites){
   const div=document.createElement('div');root.append(div);
-  const label=title(r)+' · '+r.seed,b=btn(label,div);b.title=label;b.toggleAttribute('data-literal',!!r.name.trim());
-  b.onclick=()=>{change(r);info('「'+title(r)+'」の設定を開きました。');play('lot')};
-  const del=btn('×',div);del.setAttribute('aria-label',label+'をお気に入りから外す');
+  const b=btn('',div),del=btn('×',div);
+  label(div,(en,t)=>{
+   const n=title(r,t)+' · '+r.seed;b.title=b.textContent=n;
+   del.setAttribute('aria-label',en?'Remove '+n+' from favorites':n+'をお気に入りから外す');
+  });
+  b.onclick=()=>{change(r);voiceInfo(r);play('lot')};
   del.onclick=()=>{favorites=favorites.filter(x=>x!==r);list();info('お気に入りから外しました。');saveLocal()};
  }
 }
@@ -320,51 +360,110 @@ $('pin').onclick=()=>{
  const r=clean(current);
  if(favorites.some(x=>JSON.stringify(x)===JSON.stringify(r))){info('同じ設定を保存済みです。');return}
  if(favorites.length>=24){info('お気に入りは24件までです。ファイルにも保存できます。',true);return}
- favorites.unshift(r);list();info('「'+title(r)+'」をお気に入りに追加しました。');saveLocal();
+ favorites.unshift(r);list();voiceInfo(r,true);saveLocal();
 };
 // Keep user activation intact for the native picker. No downloads after cancellation.
+// WebViews can block a download even when the download attribute exists.
+const inApp=/Line\/|FBAN|FBAV|Instagram|; wv\)|Twitter/i.test(navigator.userAgent);
+const touchUI=()=>inApp||navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches;
+if(inApp)for(const hint of document.querySelectorAll('.appHint'))hint.hidden=false;
+async function resumeAudio(context){
+ let timer;
+ try{
+  if(!context||context.state==='closed')context=new (window.AudioContext||window.webkitAudioContext)();
+  await Promise.race([context.resume(),new Promise(resolve=>{timer=setTimeout(resolve,1800)})]);
+  if(context.state==='running')return context;
+ }catch{}finally{clearTimeout(timer)}
+ try{context?.close().catch(()=>{})}catch{}
+ return null;
+}
 const saveNotes={};
+function shareable(blob,name){
+ try{
+  if(!window.isSecureContext||!navigator.share||!navigator.canShare)return;
+  const files=[new File([blob],name,{type:blob.type})];
+  if(navigator.canShare({files}))return files;
+ }catch{} // A browser may reject an individual extension or MIME type.
+}
+function offerFile(blob,name,id,note,manual,attempt){
+ const el=$(id),actions=document.createElement('div'),status=document.createElement('div');
+ actions.className='actions';
+ const files=shareable(blob,name);
+ if(files){
+  const share=btn('共有・保存',actions);
+  share.onclick=async()=>{
+   if(share.disabled)return;
+   share.disabled=true;status.textContent='';
+   try{
+    // The tap must directly trigger the system sheet, even after long synthesis.
+    await navigator.share({files});
+   }catch(e){
+    status.textContent=e?.name==='AbortError'?'共有をキャンセルしました。':'共有できませんでした。ダウンロードをお試しください。';
+   }finally{share.disabled=false}
+  };
+ }
+ const a=document.createElement('a');
+ a.href=note.url=URL.createObjectURL(blob);a.download=name;
+ a.textContent=manual?'ダウンロード':attempt?'もう一度ダウンロード':'別の方法でダウンロード';
+ actions.append(a);el.append(actions,status);
+ if(manual){
+  if(blob.type==='audio/wav'){
+   const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.src=a.href;
+   audio.onplay=()=>{
+    if(id==='wavNotice'&&playing)cancel(true);
+    if(id==='benchNotice')window.dispatchEvent(new Event('kotone:preview'));
+   };
+   el.append(audio);
+  }
+  const help=document.createElement('div');help.className='help';
+  help.textContent='保存できないときは、入力文を控えてSafariかChromeで開き直してください。';
+  el.append(help);
+  el.scrollIntoView({block:'nearest'});
+ }else if(attempt)a.click();
+}
+
 function clearSaveMessage(id){
  const note=saveNotes[id];
- if(note?.url){const url=note.url;setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ if(note?.url){
+  $(id).querySelector('audio')?.pause();
+  const url=note.url;setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }
  delete saveNotes[id];$(id).replaceChildren();
 }
 function nativePicker(){return window.isSecureContext&&typeof window.showSaveFilePicker==='function'}
-async function exportFile(blob,name,description,id,tip=''){
+async function exportFile(blob,name,description,id,preview=false){
  if(saveNotes[id]?.busy)return;
  clearSaveMessage(id);
  const el=$(id),note=saveNotes[id]={busy:true};
  const message=s=>{if(note===saveNotes[id])el.textContent=s};
  const fallback=(attempt)=>{
   if(note!==saveNotes[id])return;
-  message(attempt?'ダウンロード一覧をご確認ください。':'保存できませんでした。');
+  const manual=preview||touchUI();
+  if(!manual)message(attempt?'ダウンロード一覧をご確認ください。':'保存できませんでした。');
   try{
-   const a=document.createElement('a');
-   a.href=note.url=URL.createObjectURL(blob);
-   a.download=name;a.textContent=attempt?'もう一度ダウンロード':'別の方法でダウンロード';
-   el.append(a);if(attempt)a.click();
-   if(tip)el.append('　'+tip)
+   offerFile(blob,name,id,note,manual,attempt)
   }catch{message('ファイルを作成できませんでした。ブラウザの保存設定をご確認ください。')}
  };
  let stream;
  try{
-  if(!nativePicker()){fallback(true);return}
+  if(preview||touchUI()||!nativePicker()){fallback(true);return}
   const ext=name.slice(name.lastIndexOf('.'));
   const handle=await window.showSaveFilePicker({suggestedName:name,
     types:[{description:window.kotoneLabel(description),accept:{[blob.type]:[ext]}}]});
   stream=await handle.createWritable();
   await stream.write(blob);
   await stream.close();
-  message(description+'を保存しました。'+tip);
+  message(description+'を保存しました。');
  }catch(err){
   if(stream)try{await stream.abort()}catch{}
   if(!stream&&err?.name==='AbortError')message('保存をキャンセルしました。');
   else fallback(false);
  }finally{note.busy=false}
 }
+window.kotoneFiles={resumeAudio,clearSaveMessage,exportFile,touchUI};
 $('makeWav').onclick=()=>{if(!saveNotes.wavNotice?.busy)play('export')};
 save.onclick=e=>{
- if(e.defaultPrevented||!wavBlob||!nativePicker()||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(e.defaultPrevented||!wavBlob||(!touchUI()&&!nativePicker())||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();exportFile(wavBlob,save.download,'WAV音声','wavNotice');
 };
 $('json').onclick=()=>{
@@ -411,11 +510,11 @@ $('file').onchange=async e=>{
  try{
   if(f.size>8192)throw Error();
   const x=clean(JSON.parse((await f.text()).replace(/^\uFEFF/,'')));
-  change(x);info('「'+title(x)+'」を開きました。');
+  change(x);voiceInfo(x);
  }catch{info('読み込めません。6人版で保存した声ファイル（JSON）を選んでください。',true)}
 };
 document.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Escape'&&playing)halt();if(e.target===words&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('by').click()}});
-window.addEventListener('pagehide',()=>{cancel();clearFile()});
+window.addEventListener('pagehide',e=>{cancel();if(!e.persisted)clearFile()});
 loadCast();list();update();
 
 
@@ -441,7 +540,7 @@ if(location.protocol==='https:' || (location.protocol==='http:' && ['localhost',
  $('bookLink').hidden=false;
  $('shareVoice').onclick=async()=>{
   if(!validSeed())return;
-  const link=location.origin+location.pathname+'#voice='+KotoneRecipe.encode(current);
+  const link=location.origin+location.pathname+(document.documentElement.lang==='en'?'?lang=en':'')+'#voice='+KotoneRecipe.encode(current);
   try{
    await navigator.clipboard.writeText(link);
    info('この声のリンクをコピーしました。名前や入力文は入りません。');

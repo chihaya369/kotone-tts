@@ -2,6 +2,7 @@
 'use strict';
 const el=id=>document.getElementById(id), lab=el('lab'), studio=el('studioView');
 const input=el('benchText'), voice=el('benchVoice'), run=el('renderSpeech'),save=el('benchSave');
+const {resumeAudio,clearSaveMessage,exportFile,touchUI}=window.kotoneFiles;
 const status=el('elapsed'),canvas=el('signal'),ctx=canvas.getContext('2d');
 let audio,player,reading='',generation=0,busy=false,uri='';
 function graph(pcm){
@@ -19,7 +20,8 @@ function graph(pcm){
   ctx.fillRect(x,h/2-max*h/65536,2,Math.max(1,(max-min)*h/65536));
  }
 }
-function stop(){
+function stop(keepPreview=false){
+ if(!keepPreview)el('benchNotice').querySelector('audio')?.pause();
  generation++;
  clearTimeout(timer);if(busy||!lab.hidden)cancelVoice();
  if(player){player.onended=null;player.stop();player.disconnect();player=null}
@@ -40,7 +42,7 @@ function preview(){
  },180)
 }
 function update(){
- stop();graph();if(uri)URL.revokeObjectURL(uri);uri='';save.hidden=true;save.removeAttribute('href');
+ stop();clearSaveMessage('benchNotice');graph();if(uri)URL.revokeObjectURL(uri);uri='';save.onclick=null;save.hidden=true;save.removeAttribute('href');
  el('duration').textContent='MONO';status.textContent='ブラウザでの合成時間を測ります';
  try{reading=toYomi(input.value);kotoneParts(reading);el('pronounce').textContent='読み　'+reading;run.disabled=false;preview()}
  catch(e){reading='';el('pronounce').textContent=e.message;run.disabled=true}
@@ -57,7 +59,8 @@ run.onclick=async()=>{
  if(busy||player){stop();status.textContent='停止しました';return}
  const token=++generation;busy=true;run.textContent='■　停止';
  try{
-  audio??=new AudioContext();await audio.resume();if(token!==generation)return;
+  clearSaveMessage('benchNotice');
+  audio=await resumeAudio(audio);if(token!==generation)return;
   status.textContent='合成中…';
   const recipe=KotoneRecipe.original(voice.selectedIndex),start=performance.now();
   const data=await synthesize(0,reading,recipe.seed,recipe);
@@ -66,13 +69,18 @@ run.onclick=async()=>{
   graph(data);el('duration').textContent=seconds.toFixed(3)+' s';
   status.textContent='この端末　'+ms.toFixed(1)+' ms　/　実時間の '+(seconds*1000/Math.max(ms,.01)).toFixed(1)+' 倍';
   if(uri)URL.revokeObjectURL(uri);
-  uri=URL.createObjectURL(wav(data));save.href=uri;save.download='Kotone-'+(voice.selectedIndex+1)+'.wav';save.hidden=false;
+  const file=wav(data);
+  uri=URL.createObjectURL(file);save.href=uri;save.download='Kotone-'+(voice.selectedIndex+1)+'.wav';save.hidden=false;
+  const offer=()=>exportFile(file,save.download,'WAV音声','benchNotice',true);
+  save.onclick=e=>{if(touchUI()||!audio){e.preventDefault();offer()}};
+  if(!audio){stop();offer();return}
   const buf=audio.createBuffer(1,data.length,16000),samples=buf.getChannelData(0);
   for(let k=0;k<data.length;k++)samples[k]=data[k]/32768;
   player=audio.createBufferSource();player.buffer=buf;player.connect(audio.destination);
   player.onended=()=>{if(token===generation)stop()};busy=false;player.start();
  }catch(e){if(token===generation){stop();status.textContent=e.message}}
 };
+window.addEventListener('kotone:preview',()=>stop(true));
 input.oninput=voice.onchange=update;
 function route(){
  const active=['#lab','#metrics','#startLab','#papers'].includes(location.hash);

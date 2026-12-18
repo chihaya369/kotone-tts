@@ -32,7 +32,7 @@ try {
   const rows = JSON.parse(fixture('checks/recipe.json')).time;
   assert.equal(rows.length,6);
   const common = fixture('samples/Kotone-Nano-Common.wav');
-  assert.match(run(['--help']), /--voice/);
+  assert.match(run(['--help']), /ことね[\s\S]+English[\s\S]+--voice[\s\S]+--out/);
   for (const [id, t, secs] of rows) {
     const file = '音声 ' + id + '.wav';
     run(['--voice',String(id + 1),'--text',line,'--out',file]);

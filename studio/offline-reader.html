@@ -1,0 +1,31 @@
+<style>
+#offlineDoc{width:min(90vw,840px);max-height:85vh;border:0;border-radius:12px;padding:16px;color:#25251e}
+#offlineDoc::backdrop{background:#10221f99}
+#offlineDoc form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#offlineDoc strong{margin-right:auto;overflow-wrap:anywhere}
+#offlineDoc pre{max-height:60vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}
+</style>
+<dialog id="offlineDoc" aria-labelledby="docName">
+<form method="dialog"><strong id="docName"></strong><a></a><button autofocus></button></form>
+<pre tabindex="0"></pre>
+</dialog>
+<script type="application/json" id="offlineSources">%documents%</script>
+<script>
+(()=>{
+ const sources=JSON.parse(document.getElementById('offlineSources').textContent);
+ const panel=document.getElementById('offlineDoc'),save=panel.querySelector('a'),body=panel.querySelector('pre');
+ for(const a of document.querySelectorAll('[data-offline]'))a.onclick=e=>{
+  e.preventDefault();
+  const name=a.dataset.offline,text=sources[name],en=document.documentElement.lang==='en';
+  document.getElementById('docName').textContent=name;
+  const start=text.indexOf('\n## English\n');
+  body.textContent=en&&start>=0?text.slice(start+1):text;
+  save.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  save.download=name.split('/').pop();
+  save.textContent=en?'Save original':'原文を保存';
+  panel.querySelector('button').textContent=en?'Close':'閉じる';
+  panel.showModal();body.scrollTop=0;
+ };
+ panel.onclose=()=>{URL.revokeObjectURL(save.href);save.removeAttribute('href')};
+})();
+</script>

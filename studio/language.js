@@ -91,6 +91,7 @@ function setLanguage(lang){
  }
  button.lang=active?'ja':'en';
  button.textContent=active?'日本語':'English';
+ for(const node of document.querySelectorAll('[data-literal]'))node.renderLabel?.();
  for(const root of roots){
   visit(root);
   if(active)observer.observe(root,{subtree:true,childList:true,attributeFilter:attrs});
