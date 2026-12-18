@@ -112,4 +112,4 @@ M5StickS3 の一括合成版で、りんの **4.352秒の台詞を約0.709秒で
 
 Kotone-TTS 独自部分は [MIT](LICENSE) です。コードとモデルの改変・商用利用・再配布ができます。新しく生成した音声は、商用作品でも Kotone-TTS への表記は任意です。[利用例](docs/USAGE.md) と [学習用ツール・第三者コードの出典](THIRD_PARTY.md) もご覧ください。
 
-制作　[ちはや](https://github.com/chihaya369)　·　Kotone-TTS 0.9.3 β
+制作　[ちはや](https://github.com/chihaya369)　·　X [@chihaya_369](https://x.com/chihaya_369)　·　Kotone-TTS 0.9.3 β

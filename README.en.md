@@ -7,6 +7,8 @@ Open the extracted index.html for Studio or the technical demo (#lab). The origi
   </picture>
 </h1>
 
+Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://x.com/chihaya_369)
+
 **Kotone-TTS** (pronounced *ko-to-ne*)
 
 **Six Japanese voices in about 57.9 KB, including the synthesis engine.** Designed for talking objects and ESP32-S3 projects. The same C++17 engine runs in a single offline HTML file via WebAssembly.

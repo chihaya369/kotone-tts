@@ -141,7 +141,7 @@
 <p>学習用の参考音声の制作には、Aratako の Irodori-TTS v5、DeNA の蒸留モデルとデコーダー、speech.cpp を使用しました。このページで動くのは Kotone の小型合成エンジンです。</p>
 <p>実在の人になりすます使い方や、合成した声を本人の発言だと誤解させる使い方はお控えください。</p>
 </details>
-<footer><span>Kotone-TTS　/　Nano Studio</span><span>16 kHz　・　端末内で合成　・　音声や入力文の送信なし</span></footer>
+<footer><span>制作　ちはや　<a href="https://x.com/chihaya_369" target="_blank" rel="noopener noreferrer" aria-label="ちはやのXプロフィール @chihaya_369">@chihaya_369</a></span><span>16 kHz　・　端末内で合成　・　音声や入力文の送信なし</span></footer>
 </div></main>
 </div>
 <script>%lexicon%</script>
