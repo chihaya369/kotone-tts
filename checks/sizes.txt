@@ -1,0 +1,6 @@
+   text	   data	    bss	    dec	    hex	filename
+   1613	      0	      0	   1613	    64d	stream.o
+   text	   data	    bss	    dec	    hex	filename
+  57889	      4	   8672	  66565	  10405	default.o
+   text	   data	    bss	    dec	    hex	filename
+  44397	      4	   8672	  53073	   cf51	test.o

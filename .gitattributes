@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.wasm binary
+*.wav binary
+*.jpg binary
+*.mp4 binary
+*.inc linguist-generated=true
+/index.html linguist-generated=true
+/docs/guide.html linguist-generated=true

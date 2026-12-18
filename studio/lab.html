@@ -1,0 +1,42 @@
+<div id="portals" role="navigation" aria-label="Kotone-TTS">
+<a id="toStudio" href="#top" aria-current="page"><b>01</b>音声スタジオ</a><a id="toLab" href="#lab"><b>02</b>研究・電子工作</a>
+</div>
+<div id="lab" hidden role="main" aria-labelledby="labtitle"><div class="inner">
+<div class="meta"><strong>KOTONE / NANO　　ESP32-S3</strong><a href="#metrics">実機測定</a><a href="#startLab">導入</a><a href="#papers">技術資料</a><a href="https://github.com/chihaya369/kotone-tts">GitHub ↗</a></div>
+<div class="intro">
+<div><div class="caption">JAPANESE SPEECH SYNTHESIS</div><h1 id="labtitle">Kotone<span>-TTS</span></h1>
+<h2>マイコンで、日本語を話す。</h2>
+<p class="desc">ESP32-S3 上で、かなから音声波形を生成する C++17 エンジンです。6人分の声を含めて約57.9&nbsp;KB。時計の時刻案内やロボットの応答を、通信なしで合成できます。</p>
+<a class="go" href="#startLab">実装を試す <span>↓</span></a><a href="#top">声を調整する →</a></div>
+<div class="box"><div class="lineup"><label for="benchText">ブラウザで合成</label><select id="benchVoice" aria-label="試聴する声"><option>01　りん</option><option>02　こはる</option><option>03　さよ</option><option>04　いぶき</option><option>05　しぐれ</option><option>06　くるり</option></select></div>
+<textarea id="benchText" rows="2" maxlength="2000">現在の温度は23度、湿度は50%です。</textarea>
+<div id="pronounce" aria-live="polite"></div>
+<div class="scope"><div class="lineup"><span>PCM / 16 kHz</span><span id="duration">MONO</span></div><canvas width="940" height="170" id="signal" aria-label="合成波形"></canvas><div id="elapsed" role="status">ブラウザでの合成時間を測ります</div></div>
+<div class="lineup"><button id="renderSpeech">▶　合成して聴く</button><a id="benchSave" hidden>WAVを保存 ↓</a></div>
+<p class="notes">漢字の読みは推定です。例　日本橋《にっぽんばし》<br>入力文と音声は端末内で処理します。</p></div>
+</div>
+<div class="figures" id="metrics">
+<div class="metric"><b>57,893 B</b>合成部と6人分の声</div>
+<div class="metric"><b>8,676 B</b>合成部の静的 RAM</div>
+<div class="metric"><b>16 kHz</b>16 bit / モノラル</div>
+<div class="metric"><b>5.9–6.3×</b>M5StickS3 の合成速度</div>
+</div>
+<p class="notes">サイズは -Os でビルドした単体の text + data と data + bss。画面、ドライバー、スタック、再生バッファ、長文処理、PC用の漢字辞書を含みません。<a href="checks/sizes.txt">サイズの記録</a></p>
+<div class="section"><article><div class="caption">01　/　BENCHMARK</div><h2>実機で6人の声を測定</h2>
+<table><thead><tr><th>話者</th><th>音声長</th><th>合成時間</th><th>実時間比</th></tr></thead><tbody><tr><td>りん</td><td>4.352 s</td><td>709.3 ms</td><td>6.1×</td></tr>
+<tr><td>こはる</td><td>3.416 s</td><td>562.3 ms</td><td>6.1×</td></tr>
+<tr><td>さよ</td><td>3.240 s</td><td>547.9 ms</td><td>5.9×</td></tr>
+<tr><td>いぶき</td><td>3.064 s</td><td>489.7 ms</td><td>6.3×</td></tr>
+<tr><td>しぐれ</td><td>3.320 s</td><td>564.4 ms</td><td>5.9×</td></tr>
+<tr><td>くるり</td><td>3.608 s</td><td>591.1 ms</td><td>6.1×</td></tr></tbody></table>
+<p class="notes">M5StickS3 起動時に各話者の決め台詞を1回ずつ合成した記録です。発音準備と波形検査を含みます。実時間比は音声長を処理時間で割った値です。発声開始までの待ち時間は別途検証が必要です。<a href="checks/bench-m5.tsv">測定値 TSV</a></p></article>
+<article id="startLab"><div class="caption">02　/　QUICK START</div><h2>最小構成で試す</h2>
+<p>リポジトリのルートで実行します。PC で漢字交じりの文を読む場合は Node.js 18 以降を使います。</p>
+<pre>node cli/kotone.cjs --voice 1 --text "音声合成の実験を始めます。" --out rin.wav</pre>
+<p>マイコン向けの合成部はかな入力です。まずは PC で C++17 のサンプルをビルドできます。</p>
+<pre>c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
+./say</pre>
+<p class="notes">Windows PowerShell では .\say.exe を実行します。既存の sample.wav を上書きするため、必要な音声は先に移動してください。</p></article></div>
+<div class="docs" id="papers"><a href="docs/ENGINE.md">合成の仕組み</a><a href="docs/TRAINING.md">学習条件と限界</a><a href="training/README.md">再学習の手順</a><a href="m5stickS3/README-M5.md">M5StickS3 実装</a><a href="cli/README.md">コマンド一覧</a><a href="checks/verification.json">波形の検証記録</a><a href="docs/guide.html">音声付き図解</a><a href="THIRD_PARTY.md">第三者ライセンス</a><a href="LICENSE">MIT ライセンス</a></div>
+<p class="notes">Kotone-TTS / Nano　0.9.3 β　・　漢字辞書は Mozc のデータを加工。配布条件は同梱の第三者ライセンスをご覧ください。</p>
+</div></div>

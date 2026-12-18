@@ -1,0 +1,120 @@
+{
+  "seed": 4609,
+  "common": "おかえり。きょうも、おつかれさま！",
+  "result": [
+    {
+      "id": 0,
+      "name": "りん",
+      "object": "鈴",
+      "tint": "#ffebd6",
+      "line": "おはちわ！ あれれ？ また、にどねするの？",
+      "main": {
+        "samples": 69632,
+        "nonzero": 50117,
+        "peak": 25757,
+        "hash": "368831a2"
+      },
+      "common": {
+        "samples": 54656,
+        "nonzero": 39845,
+        "peak": 25014,
+        "hash": "db404edc"
+      }
+    },
+    {
+      "id": 1,
+      "name": "こはる",
+      "object": "急須",
+      "tint": "#e3f2df",
+      "line": "おかえりやす。まあ、おちゃでもどうどす？",
+      "main": {
+        "samples": 54656,
+        "nonzero": 39715,
+        "peak": 25900,
+        "hash": "a1bdabac"
+      },
+      "common": {
+        "samples": 53504,
+        "nonzero": 38854,
+        "peak": 27197,
+        "hash": "f24338af"
+      }
+    },
+    {
+      "id": 2,
+      "name": "さよ",
+      "object": "行灯",
+      "tint": "#eee9fc",
+      "line": "しーっ。ねむるまで、そばにいるね。",
+      "main": {
+        "samples": 51840,
+        "nonzero": 35692,
+        "peak": 23216,
+        "hash": "26c44129"
+      },
+      "common": {
+        "samples": 54912,
+        "nonzero": 40346,
+        "peak": 19216,
+        "hash": "ff79ae86"
+      }
+    },
+    {
+      "id": 3,
+      "name": "いぶき",
+      "object": "豆太鼓",
+      "tint": "#ffe3db",
+      "line": "よし、いくぞ！ せーの、どん！",
+      "main": {
+        "samples": 49024,
+        "nonzero": 32780,
+        "peak": 25609,
+        "hash": "fe5b674f"
+      },
+      "common": {
+        "samples": 50944,
+        "nonzero": 36459,
+        "peak": 25601,
+        "hash": "54fd565e"
+      }
+    },
+    {
+      "id": 4,
+      "name": "しぐれ",
+      "object": "真鍮の鍵",
+      "tint": "#e1f0f2",
+      "line": "かぎわ、しめたぞ。あんしんして、ねろ。",
+      "main": {
+        "samples": 53120,
+        "nonzero": 36808,
+        "peak": 23809,
+        "hash": "3e78d2d6"
+      },
+      "common": {
+        "samples": 45952,
+        "nonzero": 31534,
+        "peak": 24382,
+        "hash": "cb0d775e"
+      }
+    },
+    {
+      "id": 5,
+      "name": "くるり",
+      "object": "木のこま",
+      "tint": "#fff0c6",
+      "line": "もういっかい！ つぎわ、ぼくがかつからね！",
+      "main": {
+        "samples": 57728,
+        "nonzero": 41740,
+        "peak": 27556,
+        "hash": "fc1d5005"
+      },
+      "common": {
+        "samples": 53888,
+        "nonzero": 39155,
+        "peak": 25316,
+        "hash": "49023bc2"
+      }
+    }
+  ]
+}

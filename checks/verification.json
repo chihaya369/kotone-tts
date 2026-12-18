@@ -1,0 +1,43 @@
+{
+  "wasm": "b4ab9c255d7ecdb31f62438754290d312b8bd253c17bff7bed901b65617fb4d0",
+  "reference": "0a79e1438ceda6d028cdf7628f1777252cd7fc414648d4ec0343226a019ba873",
+  "renders": 212,
+  "exactPCM": 90,
+  "identicalReplays": 45,
+  "changes": 59,
+  "rejects": 17,
+  "ignoredSeeds": 4,
+  "clipped": 0,
+  "peak": 29484,
+  "minimumTailMs": 264,
+  "common": "おかえり。きょうも、おつかれさま！",
+  "referenceIds": [
+    0,
+    12,
+    13,
+    19,
+    24,
+    17
+  ],
+  "seeds": [
+    1,
+    4609,
+    9999
+  ],
+  "phrases": [
+    "おかえり。きょうも、おつかれさま！",
+    "おはちわ！ちはやさん！",
+    "ごごから、やまのてっぺんにいく？",
+    "サウナ、ソロソロイイカンジダヨ！",
+    "あいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえおあいうえお"
+  ],
+  "presetHashes": [
+    "29074ec2972ddefd1fe391cbc64cf14b336e6d7e5c720cc7b5dd7461843bc762",
+    "7531872298102f296b4488c2eccb33df4d1d0f8dd0af2abe629f2faf08a74dde",
+    "f57056c1ba7ae4a70eb412dd0a2ed2a473ddcd1b24b0cdd996b2f04b9e52fd1b",
+    "db61ed0df192a8d90d6a0311be9f08412fe7cf427db88998358d675a7c58ecda",
+    "11ab59d6b47952abb0f19dd99bb896427fa1e4e45b1600e4f53cca19420fba44",
+    "e2d154b6507a373dbf0f82b2b82d095f729411056ecc26b42ff6306e168a18c1"
+  ],
+  "pass": true
+}
