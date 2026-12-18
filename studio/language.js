@@ -3,7 +3,7 @@
 'use strict';
 const english=%english%;
 const button=document.getElementById('language');
-const roots=['portals','studioView','lab'].map(id=>document.getElementById(id));
+const roots=['portals','studioView','lab','diagrams'].map(id=>document.getElementById(id));
 const storageKey='kotone.language';
 const originalTitle=document.title;
 const attrs=['title','aria-label','placeholder'];
@@ -74,6 +74,17 @@ const observer=new MutationObserver(records=>{
  }
 });
 let active=false;
+const compact=matchMedia('(max-width:490px)');
+function portalLabels(){
+ const labels=active?['Studio','Research & Hardware','Audio guide']:['音声スタジオ','研究・電子工作','音声付き図解'];
+ const short=active?['Studio','Research','Guide']:['スタジオ','研究・工作','図解'];
+ ['toStudio','toLab','bookLink'].forEach((id,i)=>{
+  const a=document.getElementById(id);
+  a.setAttribute('aria-label',labels[i]);
+  a.lastChild.data=(compact.matches?short:labels)[i];
+ });
+}
+compact.addEventListener('change',portalLabels);
 window.kotoneLabel=s=>active?word(s):s;
 function setLanguage(lang){
  observer.disconnect();
@@ -82,13 +93,13 @@ function setLanguage(lang){
  document.title=window.kotoneLabel(originalTitle);
  for(const a of document.querySelectorAll('a[href^="https://github.com/chihaya369/kotone-tts"]'))
   a.hash=active?'english':'';
- for(const a of document.querySelectorAll('a[href^="docs/guide.html"],a[href^="../docs/guide.html"]'))
-  a.href='docs/guide.html?lang='+document.documentElement.lang;
  for(const a of document.querySelectorAll('#papers a[href$=".md"],#papers a[data-doc]')){
   a.dataset.doc ||= a.getAttribute('href');
   const doc=a.dataset.doc;
   a.href=/^https?:$/.test(location.protocol)?'https://github.com/chihaya369/kotone-tts/blob/main/'+doc+(active?'#english':''):doc;
  }
+ portalLabels();
+ window.dispatchEvent(new Event('kotone:language'));
  button.lang=active?'ja':'en';
  button.textContent=active?'日本語':'English';
  for(const node of document.querySelectorAll('[data-literal]'))node.renderLabel?.();

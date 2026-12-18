@@ -82,17 +82,53 @@ run.onclick=async()=>{
 };
 window.addEventListener('kotone:preview',()=>stop(true));
 input.oninput=voice.onchange=update;
-function route(){
- const active=['#lab','#metrics','#startLab','#papers'].includes(location.hash);
- if(active!==!lab.hidden){
-  if(active)window.dispatchEvent(new Event('kotone:leave'));else stop();
+const guide=el('diagrams'), frame=el('guideFrame');
+let guideURL='';
+function sendGuideState(){
+ if(!guideURL)return;
+ frame.contentWindow.postMessage({type:'kotone-state',lang:document.documentElement.lang,visible:!guide.hidden},'*');
+}
+function loadGuide(){
+ if(guideURL)return;
+ const bundle=el('embeddedGuide');
+ const initialLang=new URLSearchParams(location.search).get('lang');
+ const lang=['en','ja'].includes(initialLang)?initialLang:document.documentElement.lang;
+ if(bundle){
+  const bytes=Uint8Array.from(atob(bundle.textContent),c=>c.charCodeAt(0));
+  guideURL=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}))+'#lang='+lang;
+ }else guideURL='docs/guide.html?lang='+lang;
+ // Keep one browser history entry for the tab change, even in the offline edition.
+ frame.contentWindow.location.replace(guideURL);
+}
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||!guideURL||!e.data)return;
+ const {type,height,example}=e.data;
+ if(type==='kotone-size'&&Number.isFinite(height)&&height>0&&height<=10000){
+  frame.style.height=Math.ceil(height)+'px';
  }
- lab.hidden=!active;studio.hidden=active;
+ if(guide.hidden)return;
+ if(type==='kotone-guide-top')window.scrollTo(0,0);
+ if(type==='kotone-studio')location.hash=example===true?'voice=K6-00DK1-SRGVS-TA6K':'top';
+});
+frame.addEventListener('load',sendGuideState);
+window.addEventListener('kotone:language',sendGuideState);
+function route(){
+ const hash=location.hash;
+ const active=['#lab','#metrics','#startLab','#papers'].includes(hash);
+ const readingGuide=hash==='#diagrams'&&!el('bookLink').hidden;
+ const inStudio=!active&&!readingGuide;
+ if(!studio.hidden&&!inStudio)window.dispatchEvent(new Event('kotone:leave'));
+ if(!lab.hidden&&!active)stop();
+ lab.hidden=!active;studio.hidden=!inStudio;guide.hidden=!readingGuide;
  if(active&&save.hidden)preview();
- el(active?'toLab':'toStudio').setAttribute('aria-current','page');
- el(active?'toStudio':'toLab').removeAttribute('aria-current');
- if(location.hash==='#lab'||location.hash==='#top')window.scrollTo(0,0);
- else if(active)el(location.hash.slice(1)).scrollIntoView();
+ for(const [id,visible] of [['toStudio',inStudio],['toLab',active],['bookLink',readingGuide]]){
+  if(visible)el(id).setAttribute('aria-current','page');
+  else el(id).removeAttribute('aria-current');
+ }
+ if(readingGuide)loadGuide();
+ sendGuideState();
+ if(active&&hash!=='#lab')el(hash.slice(1)).scrollIntoView();
+ else if(readingGuide||hash==='#lab'||hash==='#top'||hash.startsWith('#voice=')||!hash)window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);update();route();
 })();

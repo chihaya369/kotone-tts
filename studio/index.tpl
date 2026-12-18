@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; media-src blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; media-src blob: data:; frame-src 'self' blob:">
 <title>Kotone-TTS ｜ 日本語音声合成スタジオ</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%favicon%">
 <meta name="description" content="小さな道具に宿る6人のつくも神。声を混ぜ、響きや話し方を調整して、自分のキャラクターの声に。オフラインで動く日本語音声合成スタジオ。">
@@ -36,7 +36,6 @@
  <span class="subtitle">日本語音声合成スタジオ</span>
  <nav aria-label="サイト内メニュー">
   <a href="#voices"><svg class="line"><use href="#star"/></svg>マイボイス</a>
-  <a id="bookLink" aria-label="音声付き図解" href="docs/guide.html" target="_blank" rel="noopener noreferrer" hidden>音声付き図解 <span aria-hidden="true">↗</span></a>
   <button id="guide" aria-controls="tips"><svg class="line"><use href="#book"/></svg>使い方</button>
   <button id="terms" aria-controls="about" aria-label="Kotone について"><svg class="line"><use href="#infoIcon"/></svg><span>Kotone について</span></button>
  </nav>

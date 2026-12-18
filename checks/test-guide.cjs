@@ -30,9 +30,13 @@ const url=f=>pathToFileURL(path.resolve(__dirname,'..',f)).href;
     assert.equal(/[ぁ-龥]/.test(heading),lang==='ja');
     assert.ok((await p.getAttribute('#studioLink','href')).includes('?lang='+lang));
     if([3,4].includes(i))assert.match(await p.getAttribute('#studioLink','href'),/#voice=K6-/);
-    await p.click('#zoom');await p.click('#bigger');await p.click('#fit');
-    assert.ok(await p.evaluate(()=>document.querySelector('#plate').src===document.querySelector('#full').src));
-    await p.click('#close');
+    await p.click('#plate');
+    assert.equal(await p.locator('dialog[open]').count(),0);
+    assert.equal(await p.innerText('#percent'),'100%');
+    await p.click('#bigger');
+    assert.ok(await p.evaluate(()=>document.querySelector('#sheet').scrollWidth>document.querySelector('#sheet').clientWidth));
+    await p.click('#fit');
+    assert.equal(await p.innerText('#percent'),'100%');
     if([3,4,8].includes(i)){
      await p.click('#bonus button');await p.waitForFunction(()=>player.currentTime>0);
      await p.click('#stop');
@@ -55,14 +59,52 @@ const url=f=>pathToFileURL(path.resolve(__dirname,'..',f)).href;
    const bundled=file!=='index.html';
    for(const lang of ['ja','en']){
     await p.goto(url(file)+'?lang='+lang);
-    for(const selector of bundled?['#bookLink','#papers a[href^="docs/guide.html"]']:['#bookLink']){
-     if(selector!=='#bookLink')await p.click('#toLab');
-     const [guide]=await Promise.all([p.waitForEvent('popup'),p.click(selector)]);
-     await guide.waitForSelector('#plate');
-     assert.equal(await guide.getAttribute('html','lang'),lang);
-     assert.equal(guide.url().startsWith('blob:'),bundled);
-     await guide.close();
+    await p.fill('#words','おはちは！');
+    const code=await p.inputValue('#code');
+    const github=p.locator('#studioGitHub');
+    assert.equal(await github.getAttribute('href'),'https://github.com/chihaya369/kotone-tts'+(lang==='en'?'#english':''));
+    for(const width of [320,375,390,490,491,641,860,861,1280]){
+     await p.setViewportSize({width,height:850});
+     assert.ok(await github.isVisible());
+     assert.ok(await github.evaluate(a=>{
+      const r=a.getBoundingClientRect();
+      return r.right<=innerWidth && r.height>=38 && a.contains(document.elementFromPoint(r.x+5,r.y+15));
+     }));
     }
+    assert.equal(p.frames()[1].url(),'about:blank');
+    for(const selector of ['#bookLink','#papers a[href="#diagrams"]']){
+     if(selector!=='#bookLink')await p.click('#toLab');
+     await p.click(selector);
+     const guide=p.frameLocator('#guideFrame');
+     await guide.locator('html[lang="'+lang+'"]').waitFor();
+     await guide.locator('#plate').evaluate(img=>img.decode());
+     assert.equal(context.pages().length,1);
+     assert.equal(await guide.locator('html').getAttribute('lang'),lang);
+     assert.equal(p.frames()[1].url().startsWith('blob:'),bundled);
+     await guide.locator('#toc').selectOption('3');
+     await guide.locator('#plate').evaluate(img=>img.decode());
+     await guide.locator('#bigger').click();
+     assert.equal(await guide.locator('#percent').innerText(),'125%');
+     await guide.locator('.solo').first().click();
+     await p.frames()[1].waitForFunction(()=>player.currentTime>0);
+     await p.click('#toStudio');
+     await p.waitForSelector('#studioView');
+     await p.frames()[1].waitForFunction(()=>player.paused);
+     assert.equal(await p.inputValue('#words'),'おはちは！');
+     assert.equal(await p.inputValue('#code'),code);
+     await p.click('#bookLink');
+     assert.equal(await guide.locator('#toc').inputValue(),'3');
+     assert.equal(await guide.locator('#percent').innerText(),'125%');
+     await p.click('#language');
+     await guide.locator('html[lang="'+(lang==='en'?'ja':'en')+'"]').waitFor();
+     await p.click('#language');
+     await guide.locator('html[lang="'+lang+'"]').waitFor();
+     await guide.locator('#studioLink').click();
+     await p.waitForSelector('#studioView');
+     assert.equal(await p.inputValue('#code'),'K6-00DK1-SRGVS-TA6K');
+     await p.click('#back');assert.equal(await p.inputValue('#code'),code);
+    }
+    await p.click('#toLab');
     if(bundled){
      const links=p.locator('#lab [data-offline]');
      assert.equal(await links.count(),10);

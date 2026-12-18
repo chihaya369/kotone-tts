@@ -17,8 +17,6 @@ html[lang=en] .landscape .shortText{display:none}
  html[lang=en] .landscape .tagline{display:none}
  html[lang=en] .landscape p{max-width:57%}
  html[lang=en] nav{gap:10px}
- html[lang=en] #bookLink{font-size:0;gap:0}
- html[lang=en] #bookLink:after{content:"Guide";font-size:11px}
  html[lang=en] .examples{flex-wrap:wrap}
  html[lang=en] .pair{flex-wrap:wrap}
 }
@@ -37,4 +35,38 @@ html[lang=en] .landscape .shortText{display:none}
  html[lang=en] nav a,html[lang=en] nav button{font-size:11px}
  html[lang=en] h1 a,html[lang=en] h1 svg{width:80px}
  html[lang=en] #lab th,html[lang=en] #lab td{padding-inline:2px;font-size:12px}
+}
+#portals{position:relative}
+#portals a{white-space:nowrap}
+#portals:has(#bookLink[aria-current]){position:sticky;top:0;z-index:5}
+#portals #studioGitHub{gap:6px;color:#fff;padding:0 10px;min-height:40px;border:0}
+#portals a:focus-visible{outline:2px solid #ff917c;outline-offset:-3px}
+#portals #toLab[aria-current] ~ #studioGitHub{display:none}
+#guideFrame{display:block;width:100%;border:0;height:850px;background:white}
+@media(min-width:861px){
+ #studioGitHub{position:absolute;inset:0 max(3%,(100% - 1180px)/2) 0 auto}
+}
+@media(max-width:860px){
+ #portals{flex-wrap:wrap;row-gap:0}
+ #portals a{padding-inline:10px}
+ #portals #studioGitHub{padding-inline:6px;gap:4px}
+}
+@media(max-width:640px){
+ #portals a{padding-inline:6px}
+ #studioGitHub svg{width:16px;height:16px}
+ #portals b{display:none}
+ #language{margin-left:0;padding-inline:8px}
+}
+@media(max-width:490px){
+ #portals a{padding-inline:5px}
+ #portals #studioGitHub{padding-inline:4px}
+}
+@media(max-width:370px){
+ #portals{column-gap:2px}
+ #portals a,#portals #studioGitHub{padding-inline:3px}
+ #language{padding-inline:5px;font-size:11px}
+}
+@media(max-width:319px){
+ #portals a:not(#studioGitHub){flex:0 0 31%;justify-content:center;padding-inline:0}
+ #language,#portals #studioGitHub{padding-inline:12px}
 }

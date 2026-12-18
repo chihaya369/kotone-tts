@@ -519,25 +519,10 @@ loadCast();list();update();
 
 
 // Only a validated voice recipe is shared. Never expose a local path, query, name or text.
-// The single-file edition carries the same guide as the hosted edition.
-const embeddedGuide=$('embeddedGuide');
-if(embeddedGuide){
- $('bookLink').hidden=false;
- let link='';
- for(const guide of document.querySelectorAll('a[href="docs/guide.html"]')){
-  guide.target='_blank';
-  guide.rel='noopener noreferrer';
-  guide.addEventListener('click',()=>{
-   if(!link)link=URL.createObjectURL(new Blob([Uint8Array.from(atob(embeddedGuide.textContent),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
-   guide.href=link+'#lang='+document.documentElement.lang;
-  });
- }
-}else if(location.protocol==='file:' && location.pathname.endsWith('/index.html')){
- $('bookLink').hidden=false;
-}
+// The guide is loaded on first use, from the site or the single-file bundle.
+$('bookLink').hidden=!(document.getElementById('embeddedGuide')||/^https?:$/.test(location.protocol)||location.pathname.endsWith('/index.html'));
 if(location.protocol==='https:' || (location.protocol==='http:' && ['localhost','127.0.0.1'].includes(location.hostname))){
  $('linkTools').hidden=false;
- $('bookLink').hidden=false;
  $('shareVoice').onclick=async()=>{
   if(!validSeed())return;
   const link=location.origin+location.pathname+(document.documentElement.lang==='en'?'?lang=en':'')+'#voice='+KotoneRecipe.encode(current);

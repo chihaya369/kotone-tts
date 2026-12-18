@@ -43,7 +43,6 @@ h1 a,h1 svg{display:block;width:151px;height:auto}
 .subtitle{border-left:1px solid var(--line);padding-left:19px;margin-left:19px;font-size:13px;letter-spacing:.07em;font-weight:600;color:#554d42}
 nav{margin-left:auto;gap:28px}
 nav a,nav button{color:var(--ink);font-size:13px;white-space:nowrap;gap:6px}
-#bookLink span{font-size:15px;color:var(--gold)}
 .landscape{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#faf3df -35%,#fcf8ef 45%,#faf3e4);border-bottom:1px solid #e6dbc8}
 .landscape .bound{position:relative;padding-block:27px 29px}
 .scenery{position:absolute;inset:0;z-index:-1;overflow:hidden}
@@ -277,7 +276,7 @@ footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);fo
  #code{font-size:14px}
 }
 @media(max-width:515px){
- header .bound{height:55px}.bound{width:93%}nav{gap:12px}#bookLink span{display:none}
+ header .bound{height:55px}.bound{width:93%}nav{gap:12px}
  .scenery svg{height:74%;right:-29px}
  .scenery{mask-image:linear-gradient(to right,transparent 39%,black 71%)}
  .landscape .bound{padding-block:15px 17px}
@@ -302,14 +301,13 @@ footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);fo
  .status{font-size:11px;gap:5px}.status #save,.status #makeWav{font-size:12px}
 }
 @media(max-width:425px){
- #bookLink{font-size:0;gap:0}#bookLink:after{content:"図解";font-size:12px}
  h1 a,h1 svg{width:102px}.scenery svg{height:70%;right:-30px}
  .landscape h2{font-size:5.65vw}.landscape p{max-width:54%}
  .topline{margin:13px 0 8px}.topline h2{font-size:16px}
  .namebox,.share{gap:5px}#code{font-size:13px;letter-spacing:0}
 }
 @media(max-width:370px){
- nav{gap:8px}nav a,nav button,#bookLink:after{font-size:11px}
+ nav{gap:8px}nav a,nav button{font-size:11px}
  h1 a,h1 svg{width:92px}
  .panel{padding:12px}.persona small{font-size:9px}.medallion,.persona canvas{width:54px;height:54px}
  .sectionHead{gap:3px}.sectionHead h2{font-size:15px;letter-spacing:0}

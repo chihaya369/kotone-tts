@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; media-src blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; media-src blob: data:; frame-src 'self' blob:">
 <title>Kotone-TTS ｜ 日本語音声合成スタジオ</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii04IC00IDE0NCAxNDQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iS290b25lIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMTQgNjQgNzcpIiBmaWxsPSIjRDgyMjE1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgo8cGF0aCBkPSJNNTMuNiAyNi4xQTE1LjIgMTUuMiAwIDEgMSA3NC40IDI2LjFDOTQuNiAzMC4xIDExMC44IDQ2LjMgMTE0LjYgNjYuNUMxMjEuMSA2OSAxMjIuMiA3OC44IDExNC44IDgxLjRDMTAxLjcgODUuOCA4My4yIDg4LjIgNjQgODguMlMyNi4zIDg1LjggMTMuMiA4MS40QzUuOCA3OC44IDYuOSA2OSAxMy40IDY2LjVDMTcuMiA0Ni4zIDMzLjQgMzAuMSA1My42IDI2LjFaTTU2IDE1QTggOCAwIDEgMCA3MiAxNUE4IDggMCAxIDAgNTYgMTVaIi8+CjxwYXRoIGQ9Ik0xNS4xIDkwLjZRNjQgMTA0IDExMi45IDkwLjZDMTA3LjYgMTEwLjkgOTAuNyAxMjUuNSA2OSAxMjcuN1YxMTguMUExMC43IDEwLjcgMCAxIDAgNTkgMTE4LjFWMTI3LjdDMzcuMyAxMjUuNSAyMC40IDExMC45IDE1LjEgOTAuNloiLz4KPC9nPgo8L3N2Zz4=">
 <meta name="description" content="小さな道具に宿る6人のつくも神。声を混ぜ、響きや話し方を調整して、自分のキャラクターの声に。オフラインで動く日本語音声合成スタジオ。">
@@ -50,7 +50,6 @@ h1 a,h1 svg{display:block;width:151px;height:auto}
 .subtitle{border-left:1px solid var(--line);padding-left:19px;margin-left:19px;font-size:13px;letter-spacing:.07em;font-weight:600;color:#554d42}
 nav{margin-left:auto;gap:28px}
 nav a,nav button{color:var(--ink);font-size:13px;white-space:nowrap;gap:6px}
-#bookLink span{font-size:15px;color:var(--gold)}
 .landscape{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#faf3df -35%,#fcf8ef 45%,#faf3e4);border-bottom:1px solid #e6dbc8}
 .landscape .bound{position:relative;padding-block:27px 29px}
 .scenery{position:absolute;inset:0;z-index:-1;overflow:hidden}
@@ -284,7 +283,7 @@ footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);fo
  #code{font-size:14px}
 }
 @media(max-width:515px){
- header .bound{height:55px}.bound{width:93%}nav{gap:12px}#bookLink span{display:none}
+ header .bound{height:55px}.bound{width:93%}nav{gap:12px}
  .scenery svg{height:74%;right:-29px}
  .scenery{mask-image:linear-gradient(to right,transparent 39%,black 71%)}
  .landscape .bound{padding-block:15px 17px}
@@ -309,14 +308,13 @@ footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--soft);fo
  .status{font-size:11px;gap:5px}.status #save,.status #makeWav{font-size:12px}
 }
 @media(max-width:425px){
- #bookLink{font-size:0;gap:0}#bookLink:after{content:"図解";font-size:12px}
  h1 a,h1 svg{width:102px}.scenery svg{height:70%;right:-30px}
  .landscape h2{font-size:5.65vw}.landscape p{max-width:54%}
  .topline{margin:13px 0 8px}.topline h2{font-size:16px}
  .namebox,.share{gap:5px}#code{font-size:13px;letter-spacing:0}
 }
 @media(max-width:370px){
- nav{gap:8px}nav a,nav button,#bookLink:after{font-size:11px}
+ nav{gap:8px}nav a,nav button{font-size:11px}
  h1 a,h1 svg{width:92px}
  .panel{padding:12px}.persona small{font-size:9px}.medallion,.persona canvas{width:54px;height:54px}
  .sectionHead{gap:3px}.sectionHead h2{font-size:15px;letter-spacing:0}
@@ -462,8 +460,6 @@ html[lang=en] .landscape .shortText{display:none}
  html[lang=en] .landscape .tagline{display:none}
  html[lang=en] .landscape p{max-width:57%}
  html[lang=en] nav{gap:10px}
- html[lang=en] #bookLink{font-size:0;gap:0}
- html[lang=en] #bookLink:after{content:"Guide";font-size:11px}
  html[lang=en] .examples{flex-wrap:wrap}
  html[lang=en] .pair{flex-wrap:wrap}
 }
@@ -483,12 +479,51 @@ html[lang=en] .landscape .shortText{display:none}
  html[lang=en] h1 a,html[lang=en] h1 svg{width:80px}
  html[lang=en] #lab th,html[lang=en] #lab td{padding-inline:2px;font-size:12px}
 }
+#portals{position:relative}
+#portals a{white-space:nowrap}
+#portals:has(#bookLink[aria-current]){position:sticky;top:0;z-index:5}
+#portals #studioGitHub{gap:6px;color:#fff;padding:0 10px;min-height:40px;border:0}
+#portals a:focus-visible{outline:2px solid #ff917c;outline-offset:-3px}
+#portals #toLab[aria-current] ~ #studioGitHub{display:none}
+#guideFrame{display:block;width:100%;border:0;height:850px;background:white}
+@media(min-width:861px){
+ #studioGitHub{position:absolute;inset:0 max(3%,(100% - 1180px)/2) 0 auto}
+}
+@media(max-width:860px){
+ #portals{flex-wrap:wrap;row-gap:0}
+ #portals a{padding-inline:10px}
+ #portals #studioGitHub{padding-inline:6px;gap:4px}
+}
+@media(max-width:640px){
+ #portals a{padding-inline:6px}
+ #studioGitHub svg{width:16px;height:16px}
+ #portals b{display:none}
+ #language{margin-left:0;padding-inline:8px}
+}
+@media(max-width:490px){
+ #portals a{padding-inline:5px}
+ #portals #studioGitHub{padding-inline:4px}
+}
+@media(max-width:370px){
+ #portals{column-gap:2px}
+ #portals a,#portals #studioGitHub{padding-inline:3px}
+ #language{padding-inline:5px;font-size:11px}
+}
+@media(max-width:319px){
+ #portals a:not(#studioGitHub){flex:0 0 31%;justify-content:center;padding-inline:0}
+ #language,#portals #studioGitHub{padding-inline:12px}
+}
 </style></head><body id="top">
 
 <div id="portals" role="navigation" aria-label="Kotone-TTS">
 <a id="toStudio" href="#top" aria-current="page"><b>01</b>音声スタジオ</a><a id="toLab" href="#lab"><b>02</b>研究・電子工作</a>
+<a id="bookLink" href="#diagrams" aria-label="音声付き図解" hidden><b>03</b>音声付き図解</a>
 <button type="button" id="language" lang="en">English</button>
+<a id="studioGitHub" href="https://github.com/chihaya369/kotone-tts" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
 </div>
+<section id="diagrams" hidden>
+<iframe id="guideFrame" title="音声付き図解"></iframe>
+</section>
 <div id="lab" hidden role="main" aria-labelledby="labtitle"><div class="inner">
 <div class="meta"><strong>KOTONE / NANO　　ESP32-S3</strong><a href="#metrics">実機測定</a><a href="#startLab">導入</a><a href="#papers">技術資料</a><a href="https://github.com/chihaya369/kotone-tts">GitHub ↗</a></div>
 <div class="intro">
@@ -527,7 +562,7 @@ html[lang=en] .landscape .shortText{display:none}
 <pre>c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
 ./say</pre>
 <p class="notes">Windows PowerShell では .\say.exe を実行します。既存の sample.wav を上書きするため、必要な音声は先に移動してください。</p></article></div>
-<div class="docs" id="papers"><a href="docs/ENGINE.md">合成の仕組み</a><a href="docs/TRAINING.md">学習条件と限界</a><a href="training/README.md">再学習の手順</a><a href="m5stickS3/README-M5.md">M5StickS3 実装</a><a href="cli/README.md">コマンド一覧</a><a href="checks/verification.json">波形の検証記録</a><a href="docs/guide.html">音声付き図解</a><a href="THIRD_PARTY.md">第三者ライセンス</a><a href="LICENSE">MIT ライセンス</a></div>
+<div class="docs" id="papers"><a href="docs/ENGINE.md">合成の仕組み</a><a href="docs/TRAINING.md">学習条件と限界</a><a href="training/README.md">再学習の手順</a><a href="m5stickS3/README-M5.md">M5StickS3 実装</a><a href="cli/README.md">コマンド一覧</a><a href="checks/verification.json">波形の検証記録</a><a href="#diagrams">音声付き図解</a><a href="THIRD_PARTY.md">第三者ライセンス</a><a href="LICENSE">MIT ライセンス</a></div>
 <p class="notes">制作　ちはや　<a href="https://x.com/chihaya_369" target="_blank" rel="noopener noreferrer" aria-label="ちはやのXプロフィール @chihaya_369">@chihaya_369</a>　・　Kotone-TTS / Nano　0.9.3 β<br>漢字辞書は Mozc のデータを加工。配布条件は同梱の第三者ライセンスをご覧ください。</p>
 </div></div>
 
@@ -569,7 +604,6 @@ html[lang=en] .landscape .shortText{display:none}
  <span class="subtitle">日本語音声合成スタジオ</span>
  <nav aria-label="サイト内メニュー">
   <a href="#voices"><svg class="line"><use href="#star"/></svg>マイボイス</a>
-  <a id="bookLink" aria-label="音声付き図解" href="docs/guide.html" target="_blank" rel="noopener noreferrer" hidden>音声付き図解 <span aria-hidden="true">↗</span></a>
   <button id="guide" aria-controls="tips"><svg class="line"><use href="#book"/></svg>使い方</button>
   <button id="terms" aria-controls="about" aria-label="Kotone について"><svg class="line"><use href="#infoIcon"/></svg><span>Kotone について</span></button>
  </nav>
@@ -75948,25 +75982,10 @@ loadCast();list();update();
 
 
 // Only a validated voice recipe is shared. Never expose a local path, query, name or text.
-// The single-file edition carries the same guide as the hosted edition.
-const embeddedGuide=$('embeddedGuide');
-if(embeddedGuide){
- $('bookLink').hidden=false;
- let link='';
- for(const guide of document.querySelectorAll('a[href="docs/guide.html"]')){
-  guide.target='_blank';
-  guide.rel='noopener noreferrer';
-  guide.addEventListener('click',()=>{
-   if(!link)link=URL.createObjectURL(new Blob([Uint8Array.from(atob(embeddedGuide.textContent),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
-   guide.href=link+'#lang='+document.documentElement.lang;
-  });
- }
-}else if(location.protocol==='file:' && location.pathname.endsWith('/index.html')){
- $('bookLink').hidden=false;
-}
+// The guide is loaded on first use, from the site or the single-file bundle.
+$('bookLink').hidden=!(document.getElementById('embeddedGuide')||/^https?:$/.test(location.protocol)||location.pathname.endsWith('/index.html'));
 if(location.protocol==='https:' || (location.protocol==='http:' && ['localhost','127.0.0.1'].includes(location.hostname))){
  $('linkTools').hidden=false;
- $('bookLink').hidden=false;
  $('shareVoice').onclick=async()=>{
   if(!validSeed())return;
   const link=location.origin+location.pathname+(document.documentElement.lang==='en'?'?lang=en':'')+'#voice='+KotoneRecipe.encode(current);
@@ -76076,17 +76095,53 @@ run.onclick=async()=>{
 };
 window.addEventListener('kotone:preview',()=>stop(true));
 input.oninput=voice.onchange=update;
-function route(){
- const active=['#lab','#metrics','#startLab','#papers'].includes(location.hash);
- if(active!==!lab.hidden){
-  if(active)window.dispatchEvent(new Event('kotone:leave'));else stop();
+const guide=el('diagrams'), frame=el('guideFrame');
+let guideURL='';
+function sendGuideState(){
+ if(!guideURL)return;
+ frame.contentWindow.postMessage({type:'kotone-state',lang:document.documentElement.lang,visible:!guide.hidden},'*');
+}
+function loadGuide(){
+ if(guideURL)return;
+ const bundle=el('embeddedGuide');
+ const initialLang=new URLSearchParams(location.search).get('lang');
+ const lang=['en','ja'].includes(initialLang)?initialLang:document.documentElement.lang;
+ if(bundle){
+  const bytes=Uint8Array.from(atob(bundle.textContent),c=>c.charCodeAt(0));
+  guideURL=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}))+'#lang='+lang;
+ }else guideURL='docs/guide.html?lang='+lang;
+ // Keep one browser history entry for the tab change, even in the offline edition.
+ frame.contentWindow.location.replace(guideURL);
+}
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||!guideURL||!e.data)return;
+ const {type,height,example}=e.data;
+ if(type==='kotone-size'&&Number.isFinite(height)&&height>0&&height<=10000){
+  frame.style.height=Math.ceil(height)+'px';
  }
- lab.hidden=!active;studio.hidden=active;
+ if(guide.hidden)return;
+ if(type==='kotone-guide-top')window.scrollTo(0,0);
+ if(type==='kotone-studio')location.hash=example===true?'voice=K6-00DK1-SRGVS-TA6K':'top';
+});
+frame.addEventListener('load',sendGuideState);
+window.addEventListener('kotone:language',sendGuideState);
+function route(){
+ const hash=location.hash;
+ const active=['#lab','#metrics','#startLab','#papers'].includes(hash);
+ const readingGuide=hash==='#diagrams'&&!el('bookLink').hidden;
+ const inStudio=!active&&!readingGuide;
+ if(!studio.hidden&&!inStudio)window.dispatchEvent(new Event('kotone:leave'));
+ if(!lab.hidden&&!active)stop();
+ lab.hidden=!active;studio.hidden=!inStudio;guide.hidden=!readingGuide;
  if(active&&save.hidden)preview();
- el(active?'toLab':'toStudio').setAttribute('aria-current','page');
- el(active?'toStudio':'toLab').removeAttribute('aria-current');
- if(location.hash==='#lab'||location.hash==='#top')window.scrollTo(0,0);
- else if(active)el(location.hash.slice(1)).scrollIntoView();
+ for(const [id,visible] of [['toStudio',inStudio],['toLab',active],['bookLink',readingGuide]]){
+  if(visible)el(id).setAttribute('aria-current','page');
+  else el(id).removeAttribute('aria-current');
+ }
+ if(readingGuide)loadGuide();
+ sendGuideState();
+ if(active&&hash!=='#lab')el(hash.slice(1)).scrollIntoView();
+ else if(readingGuide||hash==='#lab'||hash==='#top'||hash.startsWith('#voice=')||!hash)window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);update();route();
 })();
@@ -76377,7 +76432,7 @@ const english={
 }
 ;
 const button=document.getElementById('language');
-const roots=['portals','studioView','lab'].map(id=>document.getElementById(id));
+const roots=['portals','studioView','lab','diagrams'].map(id=>document.getElementById(id));
 const storageKey='kotone.language';
 const originalTitle=document.title;
 const attrs=['title','aria-label','placeholder'];
@@ -76448,6 +76503,17 @@ const observer=new MutationObserver(records=>{
  }
 });
 let active=false;
+const compact=matchMedia('(max-width:490px)');
+function portalLabels(){
+ const labels=active?['Studio','Research & Hardware','Audio guide']:['音声スタジオ','研究・電子工作','音声付き図解'];
+ const short=active?['Studio','Research','Guide']:['スタジオ','研究・工作','図解'];
+ ['toStudio','toLab','bookLink'].forEach((id,i)=>{
+  const a=document.getElementById(id);
+  a.setAttribute('aria-label',labels[i]);
+  a.lastChild.data=(compact.matches?short:labels)[i];
+ });
+}
+compact.addEventListener('change',portalLabels);
 window.kotoneLabel=s=>active?word(s):s;
 function setLanguage(lang){
  observer.disconnect();
@@ -76456,13 +76522,13 @@ function setLanguage(lang){
  document.title=window.kotoneLabel(originalTitle);
  for(const a of document.querySelectorAll('a[href^="https://github.com/chihaya369/kotone-tts"]'))
   a.hash=active?'english':'';
- for(const a of document.querySelectorAll('a[href^="docs/guide.html"],a[href^="../docs/guide.html"]'))
-  a.href='docs/guide.html?lang='+document.documentElement.lang;
  for(const a of document.querySelectorAll('#papers a[href$=".md"],#papers a[data-doc]')){
   a.dataset.doc ||= a.getAttribute('href');
   const doc=a.dataset.doc;
   a.href=/^https?:$/.test(location.protocol)?'https://github.com/chihaya369/kotone-tts/blob/main/'+doc+(active?'#english':''):doc;
  }
+ portalLabels();
+ window.dispatchEvent(new Event('kotone:language'));
  button.lang=active?'ja':'en';
  button.textContent=active?'日本語':'English';
  for(const node of document.querySelectorAll('[data-literal]'))node.renderLabel?.();
