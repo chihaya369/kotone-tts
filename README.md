@@ -120,16 +120,16 @@ Kotone-TTS 独自部分は [MIT](LICENSE) です。コードとモデルの改�
 
 **Kotone-TTS** is an offline Japanese text-to-speech engine for ESP32-S3 projects. The synthesis engine and all six voices fit in **57,893 bytes** on the ESP32-S3. Try a voice in your browser, save a WAV file, or export a C++17 kit for a talking clock, toy, or robot.
 
-[Open Studio](https://chihaya369.github.io/kotone-tts/) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/#lab) · [Compare all six voices (WAV)](samples/Kotone-Nano-Common.wav) · [English-only README](README.en.md)
+[Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab) · [Compare all six voices (WAV)](samples/Kotone-Nano-Common.wav) · [English-only README](README.en.md)
 
 ### Try a Japanese sentence
 
-The interface is in Japanese. To try it offline, select **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome. Text and audio stay on your device.
+Use **English** or **日本語** at the top to switch the interface. Both versions synthesize Japanese speech. To try it offline, select **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome. Text and audio stay on your device.
 
-1. Pick a voice in **音声スタジオ** (Studio). Paste `今日は晴れです。` (“It’s sunny today.”) into **読ませる言葉**.
-2. Press **この声を聴く** to listen, or **6人を聴き比べる** to hear the same sentence in all six voices.
-3. Use **混ぜる声** to blend in a second voice. Adjust the pitch and speed, then press **WAV保存** to save a 16 kHz, 16-bit mono WAV file.
-4. Open **研究・電子工作** to inspect the waveform and measure synthesis time in your browser. The M5StickS3 measurements appear separately below the demo.
+1. Pick a voice in **Studio**. Paste `今日は晴れです。` (“It’s sunny today.”) into **Japanese text**.
+2. Press **Play voice** to listen, or **Play all six** to hear the same sentence in all six voices.
+3. Use **Blend with** to blend in a second voice. Adjust the pitch and speed, then press **Save WAV** to save a 16 kHz, 16-bit mono WAV file.
+4. Open **Research & Hardware** to inspect the waveform and measure synthesis time in your browser. The M5StickS3 measurements appear separately below the demo.
 
 The browser and CLI use a local dictionary with 73,644 reading entries plus project-specific rules. If a name is misread, specify the reading directly, as in `日本橋《にっぽんばし》`. The input and the resulting reading can each contain up to 2,000 UTF-16 code units. The embedded engine takes phonetic kana, so the dictionary stays off the microcontroller.
 
@@ -142,7 +142,7 @@ node cli/kotone.cjs --voice 1 --text "今日は晴れです。" --out hare.wav
 node cli/kotone.cjs --code K6-00DK1-SRGVS-TA6K --text "おかえり。" --out welcome.wav
 ```
 
-In CLI order, the voices are Rin, Koharu, Sayo, Ibuki, Shigure, and Kururi. The CLI numbers them 1–6 and C++ uses IDs 0–5. [Listen to the second example’s voice in Studio](https://chihaya369.github.io/kotone-tts/#voice=K6-00DK1-SRGVS-TA6K).
+In CLI order, the voices are Rin, Koharu, Sayo, Ibuki, Shigure, and Kururi. The CLI numbers them 1–6 and C++ uses IDs 0–5. [Listen to the second example’s voice in Studio](https://chihaya369.github.io/kotone-tts/?lang=en#voice=K6-00DK1-SRGVS-TA6K).
 
 ### Build a C++17 example
 

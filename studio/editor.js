@@ -18,7 +18,7 @@ function avatar(r,mouth=0,blink=false){
  if(playing)portrait(cards[k].querySelector('canvas'),cast[k],'happy',mouth,blink);
 }
 function face(r,action=''){
- avatar(r);$('now').textContent=title(r);
+ avatar(r);$('now').toggleAttribute('data-literal',!!r.name.trim());$('now').textContent=title(r);
  $('recipeName').textContent=(action||'試聴')+'　·　シード '+r.seed;
 }
 const cards=cast.map((c,i)=>{
@@ -310,7 +310,7 @@ function list(){
  const root=$('list');root.replaceChildren();
  for(const r of favorites){
   const div=document.createElement('div');root.append(div);
-  const label=title(r)+' · '+r.seed,b=btn(label,div);b.title=label;
+  const label=title(r)+' · '+r.seed,b=btn(label,div);b.title=label;b.toggleAttribute('data-literal',!!r.name.trim());
   b.onclick=()=>{change(r);info('「'+title(r)+'」の設定を開きました。');play('lot')};
   const del=btn('×',div);del.setAttribute('aria-label',label+'をお気に入りから外す');
   del.onclick=()=>{favorites=favorites.filter(x=>x!==r);list();info('お気に入りから外しました。');saveLocal()};
@@ -351,7 +351,7 @@ async function exportFile(blob,name,description,id,tip=''){
   if(!nativePicker()){fallback(true);return}
   const ext=name.slice(name.lastIndexOf('.'));
   const handle=await window.showSaveFilePicker({suggestedName:name,
-    types:[{description,accept:{[blob.type]:[ext]}}]});
+    types:[{description:window.kotoneLabel(description),accept:{[blob.type]:[ext]}}]});
   stream=await handle.createWritable();
   await stream.write(blob);
   await stream.close();

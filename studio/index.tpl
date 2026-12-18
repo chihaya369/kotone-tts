@@ -6,7 +6,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%favicon%">
 <meta name="description" content="小さな道具に宿る6人のつくも神。声を混ぜ、響きや話し方を調整して、自分のキャラクターの声に。オフラインで動く日本語音声合成スタジオ。">
 <style>%style%
-%labcss%</style></head><body id="top">
+%labcss%
+%langcss%</style></head><body id="top">
 %lab%
 <div id="studioView">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -155,4 +156,4 @@ const cast=[{"id":2,"name":"りん","role":"鈴のつくも神","kana":"りん",
 %kit%
 %editor%
 })();
-</script><script>%labjs%</script></body></html>
+</script><script>%labjs%</script><script>%langjs%</script></body></html>

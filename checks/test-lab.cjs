@@ -27,6 +27,24 @@ const {pathToFileURL}=require('node:url');
  }
  await page.click('#toStudio');await page.waitForSelector('#studioView');
  assert.equal(await page.inputValue('#words'),'明日は東京駅へ行きます。');
+ const code=await page.inputValue('#code');
+ await page.click('#language');
+ assert.equal(await page.getAttribute('html','lang'),'en');
+ assert.equal(await page.inputValue('#words'),'明日は東京駅へ行きます。');
+ assert.equal(await page.inputValue('#code'),code);
+ assert.match(await page.innerText('#reading'),/^Reading　あしたわ/);
+ assert.doesNotMatch(await page.innerText('#catalog'),/[ぁ-龥]/);
+ assert.match(await page.innerText('#by'),/Play voice/);
+ await page.click('#toLab');
+ await page.click('#renderSpeech');
+ await page.waitForSelector('#benchSave',{timeout:6000});
+ assert.match(await page.innerText('#elapsed'),/real time/);
+ await page.click('#language');
+ assert.match(await page.innerText('#elapsed'),/実時間/);
+ await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?lang=en#lab');
+ assert.match(await page.innerText('#labtitle + h2'),/Japanese voice/);
+ await page.click('#language');
+ assert.match(await page.innerText('#labtitle + h2'),/日本語/);
  assert.deepEqual(errors,[]);console.log('Lab OK: 6 voices, kanji, ruby, WAV, measurements, 4 widths, return to draft');
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

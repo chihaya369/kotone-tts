@@ -1,6 +1,6 @@
-[Open Studio](https://chihaya369.github.io/kotone-tts/) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/#lab)
+[Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab)
 
-For offline use, open index.html from the extracted ZIP. The original standalone Studio is preserved in Kotone-Studio.html. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
+Use **English** or **日本語** at the top to change the interface language. Speech output is Japanese. For offline use, open index.html from the extracted ZIP. The original standalone Studio is preserved in Kotone-Studio.html. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
 
 <h1>
   <picture>
@@ -15,7 +15,7 @@ Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://
 
 **Six Japanese voices in about 57.9 KB, including the synthesis engine.** Designed for talking objects and ESP32-S3 projects. The same C++17 engine runs in a single offline HTML file via WebAssembly.
 
-[Try the voice studio](https://chihaya369.github.io/kotone-tts/) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
+[Try the voice studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
 
 ![The six voices of Kotone Nano Studio](docs/studio.png)
 
@@ -23,7 +23,7 @@ Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://
 
 ## Say something
 
-Open `index.html` locally in Chrome or use the web demo. Pick a character, type `おかえり。きょうも、おつかれさま！` and press **この声を聴く** to listen. **WAV保存** exports a 16 kHz, 16-bit mono WAV even before playback. **声ガチャ** randomizes the voice. **抑揚ガチャ** changes only its prosody seed. The hosted version can copy a link to the selected voice. The link encodes the recipe without the name or text.
+Open `index.html` locally in Chrome or use the web demo. Pick a character, type `おかえり。きょうも、おつかれさま！` and press **Play voice** to listen. **Save WAV** exports a 16 kHz, 16-bit mono WAV even before playback. **New voice** randomizes the voice. **New seed** changes only its prosody seed. The hosted version can copy a link to the selected voice. The link encodes the recipe without the name or text.
 
 The six voices belong to spirits of everyday objects. In CLI order they are Rin (bell), Koharu (teapot), Sayo (lamp), Ibuki (drum), Shigure (key) and Kururi (spinning top). Sayo whispers. C++ uses zero-based IDs 0–5, the CLI uses 1–6.
 
@@ -38,7 +38,7 @@ Both the browser and CLI support a small Japanese reading dictionary. Use phonet
 
 ## Export a voice
 
-Mix two of the six built-in voices and adjust the sliders. **モデル一式を保存（ZIP）** creates a standalone C++17 source kit with your selected voice (ID 0), shared weights, engine, sample, README and license. Extract it into a new folder, then run the example below. **M5用に保存** exports only the single-voice header. **声ファイルを保存** saves a JSON preset for further editing. Only Kotone presets are supported. The board driver and flashing step are up to the application.
+Mix two of the six built-in voices and adjust the sliders. **Voice kit (ZIP)** creates a standalone C++17 source kit with your selected voice (ID 0), shared weights, engine, sample, README and license. Extract it into a new folder, then run the example below. **M5 header** exports only the single-voice header. **Save JSON** saves a JSON preset for further editing. Only Kotone presets are supported. The board driver and flashing step are up to the application.
 
 ## Build the native example
 
@@ -47,7 +47,7 @@ c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
 ./say
 ```
 
-This writes `sample.wav`, replacing any file of that name. To use one custom voice, export the header with **M5用に保存**, back up `cpp/KotoneVoice.h`, replace it and rebuild. Keep the original header for the six-voice tests and M5 demo.
+This writes `sample.wav`, replacing any file of that name. To use one custom voice, export the header with **M5 header**, back up `cpp/KotoneVoice.h`, replace it and rebuild. Keep the original header for the six-voice tests and M5 demo.
 
 ## How it fits
 
