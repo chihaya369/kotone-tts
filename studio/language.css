@@ -18,7 +18,7 @@ html[lang=en] .landscape .shortText{display:none}
  html[lang=en] .landscape p{max-width:57%}
  html[lang=en] nav{gap:10px}
  html[lang=en] #bookLink{font-size:0;gap:0}
- html[lang=en] #bookLink:after{content:"Guide (JP)";font-size:11px}
+ html[lang=en] #bookLink:after{content:"Guide";font-size:11px}
  html[lang=en] .examples{flex-wrap:wrap}
  html[lang=en] .pair{flex-wrap:wrap}
 }

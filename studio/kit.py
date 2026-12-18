@@ -47,6 +47,20 @@ Windows の PowerShell ではコンパイラに合わせて c++ を g++ や clan
   6人分の起動検査をする M5StickS3 試聴版への直接差し替えには使えません。
 
 利用条件は同梱の LICENSE をご覧ください。
+
+## English
+
+This C++17 kit exports one voice and its seed. Keep a JSON preset for editing in Studio.
+Extract the ZIP to a new directory and run the build command above from that directory.
+Use g++ or clang++ if needed. In PowerShell run .\\say.exe. The example overwrites
+sample.wav. Studio adjusts playback gain, so the example may sound louder or quieter.
+
+Change words in example/say.cpp to phonetic kana such as きょうわはれです。 and rebuild.
+Save the source as UTF-8. Use voice ID 0. Compile cpp/KotoneNano.cpp with the supplied
+KotoneVoice.h and KotoneShared.inc. Consume or copy each 128-sample block immediately.
+The output is 16 kHz signed 16-bit mono PCM. Supply your own audio driver, build for
+your board and flash it. The six-voice M5StickS3 demo requires its original voice set.
+See LICENSE for redistribution terms.
 """
 
 

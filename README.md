@@ -7,7 +7,7 @@
 
 [音声スタジオ](https://chihaya369.github.io/kotone-tts/)　／　[研究・電子工作](https://chihaya369.github.io/kotone-tts/#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)　／　[English ↓](#english)
 
-オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。従来版は [Kotone-Studio.html](Kotone-Studio.html) にそのまま保存しています。
+オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。[従来版](Kotone-Studio.html) も利用できます。合成処理は従来のまま、表示と内蔵の図解を日英対応にしました。
 
 **Kotone-TTS（ことね）で、日本語を話す小さな道具を作ろう。** ESP32-S3 向けの合成エンジンと6人分の声で **約57.9 KB**。発音どおりのかなから、16 kHz の音声を端末内で合成します。
 
@@ -120,7 +120,7 @@ Kotone-TTS 独自部分は [MIT](LICENSE) です。コードとモデルの改�
 
 **Kotone-TTS** is an offline Japanese text-to-speech engine for ESP32-S3 projects. The synthesis engine and all six voices fit in **57,893 bytes** on the ESP32-S3. Try a voice in your browser, save a WAV file, or export a C++17 kit for a talking clock, toy, or robot.
 
-[Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab) · [Compare all six voices (WAV)](samples/Kotone-Nano-Common.wav) · [English-only README](README.en.md)
+[Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab) · [Illustrated audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en) · [Compare all six voices (WAV)](samples/Kotone-Nano-Common.wav) · [English-only README](README.en.md)
 
 ### Try a Japanese sentence
 
@@ -161,7 +161,7 @@ On Windows, run `.\say.exe` in PowerShell. The program overwrites `sample.wav` i
 | モデル一式を保存（ZIP） | A single-voice C++17 kit with weights, source code, an example, and the license |
 | M5用に保存 | A replacement `KotoneVoice.h` for the generic C++ build |
 
-The exported kit uses voice ID 0. Keep the original header for the [M5StickS3 demo](m5stickS3/README-M5.md), which runs a six-voice self-test. The [native engine](cpp/KotoneNano.h) produces 128 samples every 8 ms of audio and takes up to 120 UTF-16 code units per call. See the [streaming example](example/stream.cpp) for longer readings.
+The exported kit uses voice ID 0. Keep the original header for the [M5StickS3 demo](m5stickS3/README-M5.md#english), which runs a six-voice self-test. The [native engine](cpp/KotoneNano.h) produces 128 samples every 8 ms of audio and takes up to 120 UTF-16 code units per call. See the [streaming example](example/stream.cpp) for longer readings.
 
 ### Memory and performance
 
@@ -179,8 +179,8 @@ In the [M5StickS3 startup test](checks/bench-m5.tsv), each voice spoke one line.
 
 ### Research and licensing
 
-The [training notes](docs/TRAINING.md) describe how 313 synthesized utterances from 33 voices were used to train the model. The [engine walkthrough](docs/ENGINE.md) follows a Japanese sentence from pronunciation to waveform. Both documents are in Japanese. The repository includes [training examples](training/README.md) and a [voice fitting experiment](experiments/README.md). The original training corpus and teacher checkpoints are not included.
+The [training notes](docs/TRAINING.md#english) describe how 313 synthesized utterances from 33 voices were used to train the model. The [engine walkthrough](docs/ENGINE.md#english) follows a Japanese sentence from pronunciation to waveform. The repository includes [training examples](training/README.md#english) and a [voice fitting experiment](experiments/README.md#english). The original training corpus and teacher checkpoints are not included.
 
-Kotone’s original code, model weights, and voice presets are available under the [MIT License](LICENSE). You can use synthesized speech commercially without crediting Kotone-TTS. See the [third-party notices](THIRD_PARTY.md) for dictionary and component licenses.
+Kotone’s original code, model weights, and voice presets are available under the [MIT License](LICENSE). You can use synthesized speech commercially without crediting Kotone-TTS. See the [third-party notices](THIRD_PARTY.md#english) for dictionary and component licenses.
 
 Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://x.com/chihaya_369) · [日本語に戻る](https://github.com/chihaya369/kotone-tts#readme)

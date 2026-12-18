@@ -428,7 +428,7 @@ if(embeddedGuide){
  let link='';
  guide.addEventListener('click',()=>{
   if(!link)link=URL.createObjectURL(new Blob([Uint8Array.from(atob(embeddedGuide.textContent),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
-  guide.href=link;
+  guide.href=link+'#lang='+document.documentElement.lang;
  });
 }else if(location.protocol==='file:' && location.pathname.endsWith('/index.html')){
  $('bookLink').hidden=false;

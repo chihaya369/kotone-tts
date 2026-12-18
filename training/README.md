@@ -1,5 +1,7 @@
 # 音響モデルを自分の特徴量で学習する
 
+[English ↓](#english)
+
 [train.py](train.py) は、Kotone の学習で用いた4層のネットワーク、話者ごとの補正、ミニバッチの取り方、損失関数、AdamW、行単位の8ビット量子化を切り出した CPU 用の参考実装です。特徴量を入力し、推論用の行列と話者係数を出力します。録音から直接音声モデルを作るには、前段の音素境界の推定と特徴抽出が別途必要です。組み込み用データへの変換例はこのページの最後にあります。
 
 ## 動作確認
@@ -74,3 +76,45 @@ c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
 - 変換先は新しいフォルダーを指定します。行列と話者データをセットで書き出します。既にあるフォルダーは上書きしません。生成したプログラムは `sample.wav` を作成します。Windows では `./say.exe` を実行します。
 - 学習用の特徴量の尺度や音素の順序が推論時と違うと、再生時に音割れや雑音が出ることがあります。まずファイルの波形を確認してから、小音量で試聴してください。
 - 元の最終学習ファイルで選定した6人をそれぞれ変換し、元の6人用 C++ と共通文の音量調整前の波形を比較する方法で変換処理を検査しました。ご自身のデータの音質は、文を分けて別に確認してください。
+
+## English
+
+### Train on aligned acoustic features
+
+Use Python 3.10+, NumPy and PyTorch from the repository root. A CPU is sufficient.
+
+~~~sh
+python -m pip install numpy torch
+python training/train.py --smoke
+~~~
+
+The smoke test trains for four steps on synthetic frames and checks the quantized arrays and finite outputs. Evaluate audio quality and hardware arithmetic separately.
+
+### Prepare the data
+
+Store four aligned arrays with `np.savez("features.npz", X=X, Y=Y, W=W, S=S)`. One row represents 128 samples at 16 kHz. Split evaluation utterances off before training.
+
+| Array | Shape | Meaning |
+|---|---|---|
+| X | N × 98 | Floating-point phonetic context and position |
+| Y | N × 80 | Nonnegative acoustic targets |
+| W | N | Positive frame weights, default to ones |
+| S | N | Consecutive integer speaker IDs starting at zero |
+
+Use phonemes in the order `_aiueoNkstnhmrywgzdbpSJCTfHQIU`. Set one entry in each 30-column group to 1.70 for the current phoneme, 0.54 for the previous and 0.61 for the next. Use `_` at boundaries. For the final eight columns use the Python formula above with zero-based index i within n frames, p = (i + 0.5) / n and frequency f in Hz.
+
+For Y, interpolate transformed harmonic amplitudes `sqrt(4*h)` at 48 frequencies spaced 160 Hz apart. Use `sqrt(14*sqrt(E))` for the 32 noise bands of width 250 Hz. Amplitude normalization, pitch estimation and harmonic separation affect the scale. The synthesizer requires these specific features.
+
+### Train and listen
+
+~~~sh
+python training/train.py features.npz model.npz --steps 7100 --batch 640 --seed 369
+python training/export_cpp.py model.npz listen --speaker 0 --style 0
+cd listen
+c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
+./say
+~~~
+
+Choose fresh output paths. The optimizer uses AdamW with speaker corrections, weighted squared error and a penalty on large corrections. With multiple speakers, approximately 32% of each batch comes from speaker 0. The displayed loss describes the latest training batch. Check held-out sentences separately.
+
+`--speaker` selects your learned voice. `--style` borrows pitch, timing and gain from a stock voice (0–5). The exporter writes the voice and matrices together. Run `.\say.exe` in PowerShell. Inspect sample.wav and start at low volume because a feature scale or phoneme order mismatch can cause clipping.

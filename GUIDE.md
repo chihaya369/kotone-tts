@@ -1,5 +1,7 @@
 # Kotone-TTS ｜ Kotone Nano Studio 0.9.3 β
 
+[English ↓](#english)
+
 **古道具屋のつくも神たち**
 
 最後のお客さんが帰ると、店の奥から「ちりん」と音がします。六つの道具が、今日も目を覚ましました。
@@ -153,3 +155,20 @@ clang++ --target=wasm32-unknown-unknown -std=c++17 -O3 -fno-exceptions -fno-rtti
 wasm-ld --no-entry --export=prepare --export=feed --export=sentence --export=size --export=seed --export=voice --export=profile --export=draft --strip-all web.o -o studio/kotone.wasm
 python studio/build.py
 ```
+
+## English
+
+### Try a voice
+
+Open [Studio in English](https://chihaya369.github.io/kotone-tts/?lang=en) or extract the project and open index.html in Chrome. Select English in the top bar. Audio is in Japanese. The [illustrated audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en) has English translations of all the samples.
+
+1. Select a voice. Rin is a bell, Koharu a teapot, Sayo a lantern, Ibuki a drum, Shigure a brass key and Kururi a spinning top. Open a profile to change its name, story or signature line. The pronunciation field takes kana. Save the profile on this device or restore defaults.
+2. Select Welcome to compare the same line, or Signature line for six different phrases. Try 今日は晴れです。 under Japanese text. Check the reading before pressing Play voice. Use 日本橋《にっぽんばし》 to override a name. Both the text and the reading are limited to 2,000 characters. Press Ctrl or ⌘ with Enter to play and Esc to stop.
+3. Choose Rin, then Koharu under Blend with. Set the mix to 45%. Change pitch, resonance, brightness, speed or intonation. Compare plays the original first. Use Undo to return to the previous settings. New voice randomizes the voice and delivery. New seed changes only the seed. Try the [Shizukanako preset](https://chihaya369.github.io/kotone-tts/?lang=en#voice=K6-00DK1-SRGVS-TA6K).
+4. Save WAV exports the audio. Save JSON keeps the name and settings. Copy voice link or share a K6 code to send only the settings. The browser stores up to 24 favorites. Save important drafts elsewhere before closing the tab.
+
+### Use a custom voice in hardware
+
+Choose Voice kit (ZIP), extract the archive, then open its README. The kit includes a single voice with ID 0, shared weights and a C++17 example. M5 header exports only KotoneVoice.h. Keep the original header for the six-voice demo. Supply kana and route the 16 kHz, signed 16-bit mono output to your audio driver. You must build and flash your own firmware.
+
+See the [CLI examples](cli/README.md#english), [M5StickS3 controls](m5stickS3/README-M5.md#english), [engine notes](docs/ENGINE.md#english) and [validation steps](CONTRIBUTING.md#english).

@@ -1,5 +1,7 @@
 # 図解でわかる ことね ｜ Kotone-TTS
 
+[English ↓](#english)
+
 [音声付きの図解帖を開く](../docs/guide.html)　·　オフラインでは [guide.html](guide.html) をダウンロードし、Chrome で開けます。
 
 気になるところから開けます。画像の下には実際の声や設定、プログラムへのリンクがあります。
@@ -126,10 +128,11 @@ ESP32-S3 の中でかなを音声にします。ネット接続は不要です�
 ```sh
 npm install --no-save --package-lock=false playwright@1.62.1 sharp@0.35.6
 node docs/build-images.cjs
+node docs/build-images.cjs --en
 node docs/build-images.cjs --square
 ```
 
-横長は `build/art/images`、正方形は `build/art/square` に出力されます。Noto Sans JP、Noto Serif JP、Georgia を使っています。環境による文字の幅や再生中の波形の違いを確認し、採用する横長の PNG を `docs/images` にコピーしてください。数値や手順の説明は原稿なので、仕様を変えた場合は文章も更新します。
+英語版は `build/art/images-en` に出力されます。確認後、PNG を `docs/images/en` にコピーします。日本語の横長は `build/art/images`、正方形は `build/art/square` に出力されます。Noto Sans JP、Noto Serif JP、Georgia を使っています。環境による文字の幅や再生中の波形の違いを確認し、採用する横長の PNG を `docs/images` にコピーしてください。数値や手順の説明は原稿なので、仕様を変えた場合は文章も更新します。
 
 ## 音声付き図解帖を作り直す
 
@@ -146,3 +149,55 @@ python3 studio/offline.py
 ```
 
 [図解の先頭へ](#kotone)　·　[README に戻る](../README.md)
+
+## English
+
+### Illustrated guide
+
+[Open the interactive English guide](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en) to zoom in on a figure and listen to its Japanese samples with English translations. Select Welcome to compare the same sentence across the six voices.
+
+### 01 Tiny devices. Six voices.
+
+![English diagram 1](images/en/01-kotone.png)
+
+### 02 Meet the six spirits
+
+![English diagram 2](images/en/02-voices.png)
+
+### 03 Hear a Japanese sentence
+
+![English diagram 3](images/en/03-studio.png)
+
+### 04 Blend Rin and Koharu
+
+![English diagram 4](images/en/04-mix.png)
+
+### 05 Save audio and share settings
+
+![English diagram 5](images/en/05-save.png)
+
+### 06 M5StickS3 buttons
+
+![English diagram 6](images/en/06-m5.png)
+
+### 07 Export a C++17 voice kit
+
+![English diagram 7](images/en/07-cpp.png)
+
+### 08 The 57,893-byte footprint
+
+![English diagram 8](images/en/08-size.png)
+
+### 09 How text becomes a waveform
+
+![English diagram 9](images/en/09-wave.png)
+
+### 10 Training on synthesized examples
+
+![English diagram 10](images/en/10-training.png)
+
+### Rebuild the guide
+
+Use the Node.js, Chrome, Playwright and sharp setup listed above. Run `node docs/build-images.cjs --en` for English and omit the flag for Japanese. Inspect the rendered figures under build/art/images-en and build/art/images. Copy approved PNGs into docs/images/en and docs/images respectively. The Studio screenshots use the matching language. The board illustration shows the actual Japanese display.
+
+Run `python studio/build.py`, `node docs/build-guide.cjs` and `python studio/offline.py` to build the website, standalone guide and all-in-one package. Use `python studio/classic.py` to refresh the language controls and guide in the classic edition while retaining its original speech engine. Run `node checks/test-guide.cjs` to check both languages and the audio controls.

@@ -1,5 +1,7 @@
 # ことね・つくも神 六声試聴版 | M5StickS3 RC2
 
+[English ↓](#english)
+
 ## 聴き比べ
 
 ![正面Aは再生と停止、側面Bは次の声。Aの長押しで音量、Bの長押しで前の声、同時長押しで共通文との切り替え](../docs/images/06-m5.png)
@@ -48,3 +50,32 @@ main/app.cpp が試聴操作、main/driver.c が基板の入出力、main/lines.
 - main/driver.c は Meta Platforms, Inc. and affiliates の Muse Gadget SDK の M5StickS3 基板ドライバーを改変。LCD直接描画・音声試聴に対応。Apache License 2.0。
 - ESP-IDF および esp_codec_dev は Espressif Systems のソフトウェアです。Apache License 2.0。
 - ライセンス本文は licences 内にあります。画面文字は Noto Sans JP を画像に描画しています。フォントファイルは含みません。
+
+## English
+
+### Build the standalone six-voice demo
+
+The RC2 target is M5StickS3 with ESP32-S3, 8 MB flash and 8 MB octal PSRAM. Older StickC boards are unsupported. This firmware runs the voice demo alone. In an ESP-IDF 6.0.3 shell, open this directory and run the following commands. The component manager fetches esp_codec_dev 1.5.11 on the first build.
+
+~~~sh
+idf.py set-target esp32s3
+idf.py build
+~~~
+
+Check your bootloader, partition layout and signing requirements before flashing. Avoid a full erase or manual writes to fixed addresses on a configured device.
+
+| Button | Action |
+|---|---|
+| A, front | Play or stop |
+| B, side | Next voice and play |
+| Hold B | Previous voice and play |
+| Hold A | Cycle volume from medium to high to low |
+| Hold A and B | Switch between the shared greeting and character lines |
+
+Hold for about 0.65 seconds. Restarting restores defaults. Edit `main/lines.inc` for phonetic kana, up to 120 UTF-16 code units per call. Recalculate the expected samples with seed 4609 and update the expected array and [expected.json](expected.json).
+
+### Streaming and diagnostics
+
+The queue holds four blocks of 128 samples at 16 kHz, or 32 ms. Mono prefetch needs 1,024 bytes plus 512 bytes for stereo transfer. The queue duration excludes driver and speaker latency. In a PC simulation all 649,856 samples from 12 lines matched the unadjusted WASM output. RC2 audio quality, latency and dropouts still need hardware testing.
+
+Look for `passed=6 audio=1 screen=1 buffer=1` in the ready message. Compare startup hashes with expected.json. The playback timer covers generation and queue copies. Stream first_us and total_us end at driver submission. The late counter tracks gaps of at least 24 ms. A stop message gives the transferred sample count and error codes 16 for audio or 18 for synthesis. See [driver.c](main/driver.c) and the bundled notices for the adapted Muse driver and Espressif components.

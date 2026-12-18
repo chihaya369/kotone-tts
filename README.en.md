@@ -1,6 +1,6 @@
 [Open Studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/?lang=en#lab)
 
-Use **English** or **日本語** at the top to change the interface language. Speech output is Japanese. For offline use, open index.html from the extracted ZIP. The original standalone Studio is preserved in Kotone-Studio.html. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
+Use **English** or **日本語** at the top to change the interface language. Speech output is Japanese. For offline use, open index.html from the extracted ZIP. Kotone-Studio.html keeps the classic synthesis engine and includes the bilingual audio guide. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
 
 <h1>
   <picture>
@@ -15,11 +15,11 @@ Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://
 
 **Six Japanese voices in about 57.9 KB, including the synthesis engine.** Designed for talking objects and ESP32-S3 projects. The same C++17 engine runs in a single offline HTML file via WebAssembly.
 
-[Try the voice studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
+[Try the voice studio](https://chihaya369.github.io/kotone-tts/?lang=en) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
 
 ![The six voices of Kotone Nano Studio](docs/studio.png)
 
-[Illustrated walkthrough in Japanese · 10 diagrams](docs/GALLERY.md) · [Interactive audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html)
+[Illustrated walkthrough · 10 diagrams](docs/GALLERY.md#english) · [Interactive audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en)
 
 ## Say something
 
@@ -59,11 +59,11 @@ The [ESP32-S3 object measurement](checks/sizes.txt) is **57,893 bytes** of text 
 
 Run `python checks/verify.py` with Python 3, Node.js and a C++17 compiler. Set `CXX` to your compiler path if needed. Rebuild the offline page with `python studio/build.py`. For a byte-for-byte check of the WASM build, use `python studio/rebuild_wasm.py` with Zig 0.14.1.
 
-- [Training notes](docs/TRAINING.md) and [engine walkthrough](docs/ENGINE.md) in Japanese. The original training corpus and teacher checkpoints are not included.
-- [Train from your own acoustic features](training/README.md) with PyTorch on CPU and export one voice to C++ with NumPy. Phoneme alignment and feature extraction from recordings are separate steps.
-- [Fit 160 voice coefficients](experiments/README.md) using just the bundled weights and a C++ compiler.
-- [M5StickS3 demo](m5stickS3/README-M5.md) for ESP-IDF and [contribution guide](CONTRIBUTING.md).
+- [Training notes](docs/TRAINING.md#english) and [engine walkthrough](docs/ENGINE.md#english) are available in English. The original training corpus and teacher checkpoints are not included.
+- [Train from your own acoustic features](training/README.md#english) with PyTorch on CPU and export one voice to C++ with NumPy. Phoneme alignment and feature extraction from recordings are separate steps.
+- [Fit 160 voice coefficients](experiments/README.md#english) using just the bundled weights and a C++ compiler.
+- [M5StickS3 demo](m5stickS3/README-M5.md#english) for ESP-IDF and [contribution guide](CONTRIBUTING.md#english).
 
 ## License
 
-Original Kotone-TTS code, bundled model weights, presets, character art, documentation and sample audio are provided under the [MIT License](LICENSE). Retain the notice when distributing the software or substantial portions of it. Kotone-TTS requires no attribution or payment for new synthesized audio, including commercial use. Respect third-party rights to any text or material you use. See [third-party notices](THIRD_PARTY.md).
+Original Kotone-TTS code, bundled model weights, presets, character art, documentation and sample audio are provided under the [MIT License](LICENSE). Retain the notice when distributing the software or substantial portions of it. Kotone-TTS requires no attribution or payment for new synthesized audio, including commercial use. Respect third-party rights to any text or material you use. See [third-party notices](THIRD_PARTY.md#english).

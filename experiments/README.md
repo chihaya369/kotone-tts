@@ -1,5 +1,7 @@
 # 160個の係数で声を調整する実験
 
+[English ↓](#english)
+
 りんの話すテンポを残して、こはるの響きに少し寄せるとどうなるでしょう。
 
 この実験では、同じ音の条件で2人のモデルを動かし、出てきた**音響特徴の混合値**を学習の目標にします。学習するのは、りんのネットワークの最終層で使う倍率80個とバイアス80個です。結果を1人用の `KotoneVoice.h` として書き出し、[標準の発声例](../example/say.cpp) で聴けます。
@@ -74,3 +76,13 @@ WindowsのClangで `0 1 35` を試すと、学習に使わなかった条件で�
 これは公開済みの音響モデルを部分的に調整するための追加実験です。33人の共有行列を作った元の学習工程はもっと広い範囲を同時に更新しています。ここで得られる誤差は、文章の聞き取りやすさや、声の自然さを測ったものではありません。特に息の多い声と低い声を混ぜるときは、短い文と長い文の両方で子音、語尾、音量を確かめてみてください。
 
 実験を発展させるなら、実際の例文から条件を抽出したり、話者間の差が大きいときに元の係数からのずれを抑えたりする方法があります。評価に使う文章はあらかじめ分けておくと、調整に使っていない台詞での効果を比べられます。
+
+## English
+
+### Fit a voice with 160 coefficients
+
+This C++17 experiment keeps Rin’s timing and moves her timbre toward Koharu. For the same phonetic input, the two networks produce acoustic features. A weighted blend provides the target for fitting 80 final-layer scales and 80 biases. Training needs only the supplied weights and a C++17 compiler.
+
+Run the Windows or Linux/macOS commands above in a new working directory containing copies of cpp and example. The arguments in `fit_voice 0 1 35 new.h` select Rin as the base, Koharu as the target and a 35% blend. Build and run the original example, rename sample.wav to before.wav, then replace only the copied KotoneVoice.h with new.h. Rebuild and save after.wav. Keep text, seed and playback level fixed for the comparison.
+
+The loss measures agreement with the target features. Listen separately for intelligibility, consonants and clipping. The result is a single-voice header. Preserve the original six-voice files for the device demo.

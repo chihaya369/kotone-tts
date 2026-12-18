@@ -1,5 +1,7 @@
 # ことねをコマンドで使う
 
+[English ↓](#english)
+
 Node.js が入った PC で、文章から WAV を作れます。ブラウザ版の声づくりで保存した設定も使えます。音声の合成は PC 内で完結します。
 
 ## 最初の一声
@@ -55,3 +57,21 @@ node cli/kotone.cjs --voice 2 --file "お話 1.txt" --out "お話 1.wav"
 ## 確認方法
 
 `node cli/kotone.cjs --help` で使い方を確認できます。`node cli/test.cjs` は、同梱の `samples` と `checks` にある見本と、6 人の波形および自作の声の WAV を照合します。テストは `cli` 内に一時フォルダーを作り、終了時に片付けます。
+
+## English
+
+### Generate a WAV
+
+Run from the repository root with Node.js 18 or later. No extra packages are required. Choose a new output path in an existing directory. The CLI refuses to overwrite files.
+
+~~~sh
+node cli/kotone.cjs --voice 1 --text "今日は晴れです。" --out rin.wav
+node cli/kotone.cjs --voice 3 --seed 1234 --text "しーっ。おやすみなさい。" --out sayo.wav
+node cli/kotone.cjs --code K6-00DK1-SRGVS-TA6K --text "おかえり。" --out mix.wav
+~~~
+
+The CLI numbers Rin, Koharu, Sayo, Ibuki, Shigure and Kururi from 1 to 6. C++ uses 0 to 5. Choose one of `--voice`, `--json checks/mix.json` or `--code`. Default voice is Rin. The stock seed is 4609. Override it with a value from 1 to 9999. The same text, settings and seed reproduce the same audio.
+
+Use `--file "story.txt"` for UTF-8 files up to 64 KiB or `--file -` for standard input. Internal line breaks separate phrases. The input and normalized reading are each limited to 2,000 UTF-16 code units. Override names with phonetic kana or 日本橋《にっぽんばし》. The output is 16 kHz, 16-bit mono PCM in a WAV container.
+
+Run `node cli/kotone.cjs --help` for options and `node cli/test.cjs` to compare the six voices and the custom blend with the bundled references.

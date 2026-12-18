@@ -1,5 +1,7 @@
 # Kotone-TTS の利用について
 
+[English ↓](#english)
+
 このプロジェクト独自のコード、学習済みの重み、6人の声のデータ、イラスト、設定、文書、同梱の合成見本を MIT ライセンスで公開します。改変・商用利用・再配布ができます。ソフトウェアやモデルの全部または重要な部分を配布するときは、[LICENSE](../LICENSE) の著作権表示と許諾文を残してください。第三者の素材には各提供元の条件が適用されます。
 
 このツールで新しく生成した音声は、Kotone-TTS 側への申請や使用料、クレジット表記なしで、動画やゲーム、商用作品にも利用できます。読み上げる文章や他者の権利にはご配慮ください。
@@ -16,3 +18,11 @@
 ## 他の作者のコードと音声
 
 M5StickS3 用ドライバーなどは固有の条件があります。[出典と謝辞](../THIRD_PARTY.md) を参照してください。ここでの許諾は第三者の著作物や本人の発言と誤解される音声に関して、その人に代わって許可するものではありません。MIT の原文は [LICENSE](../LICENSE) にあります。
+
+## English
+
+### Using Kotone and its audio
+
+You may use newly synthesized speech in personal and commercial videos, games and other works without fees, permission or attribution to Kotone-TTS. Respect the rights of others in the text, voices and materials you use.
+
+The original code, weights, voices, artwork, character profiles, documentation and sample audio are distributed under the [MIT License](../LICENSE). Include the copyright and permission notice when redistributing the software or substantial portions of it, including in firmware or a modified HTML release. You may keep modifications private. See [third-party terms](../THIRD_PARTY.md#english) and [how to contribute](../CONTRIBUTING.md#english).

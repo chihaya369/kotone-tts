@@ -1,5 +1,7 @@
 # Kotone-TTS の音声合成のしくみ
 
+[English ↓](#english)
+
 「今日は晴れです。」と入力すると、どこで「は」を「わ」と読み、どこで声の高さや息づかいが決まるのでしょうか。ここでは Kotone Nano の標準 6 人版を対象に、入力からスピーカーへ渡す波形までを追います。
 
 **Kotone は、読みと抑揚を決める規則、小さなニューラルネットワーク、波形を組み立てる信号処理を組み合わせた合成器です。** ネットワークの担当は、今の音がどんな周波数成分をどれだけ含むかを 8 ミリ秒ごとに推定することです。セリフを変えると、その内容に合わせて波形を毎回生成します。
@@ -198,3 +200,27 @@ g++ -std=c++17 -O2 -ffp-contract=off checks/test-long.cpp cpp/KotoneNano.cpp -o 
 ```
 
 読みの一致、PCM の再現性、切り替えや中止の挙動は自動検査できます。自然さ、聞き取りやすさ、内蔵スピーカーでの音質は、同じ文と再生音量で人が聴き比べて確認します。
+
+## English
+
+### From text to a waveform
+
+Run this from the repository root with Node.js 18 or later. The example means “It’s sunny today.”
+
+~~~sh
+node cli/kotone.cjs --voice 1 --seed 4609 --text "今日は晴れです。" --out hare.wav
+~~~
+
+1. The browser and CLI call `toYomi` in [engine.js](../studio/engine.js) to normalize numbers and convert kanji to kana. The particle は in this sentence is pronounced わ, giving きょうわはれです。 Override a specific reading with 日本橋《にっぽんばし》. The embedded C++ engine takes phonetic kana directly.
+2. [KotoneNano.cpp](../cpp/KotoneNano.cpp) prepares a phoneme sequence. Rules set durations, pitch and pauses using punctuation, the voice’s timing and contour data, and the seed. Here Rin produces 183 frames including silence.
+3. Every 8 ms, a 98-dimensional input describes the current and adjacent phonemes, position within the sound, duration and pitch. Four shared 8-bit matrices map 98 → 80 → 80 → 80 → 80. Each speaker scales and offsets the outputs of each layer. The first three layers use ReLU.
+4. The first 48 outputs describe a harmonic envelope sampled every 160 Hz up to 7,680 Hz. The synthesizer interpolates amplitudes at harmonic frequencies and sums sinusoids. The remaining 32 outputs describe noise in 250 Hz bands. Pseudorandom phase and an inverse FFT produce the breath and friction component.
+5. Each call to `feed` yields 128 signed 16-bit mono samples at 16 kHz. This example yields 23,424 samples, or 1.464 seconds. Consume or copy each block before requesting the next one.
+
+### Where memory goes
+
+The matrices occupy 27,040 bytes. Each voice adds 2,560 bytes of layer parameters plus 136 bytes for pitch, dynamics, duration, gain, contours, timing and timbre. Six voices use 16,176 bytes. Adding 14,677 bytes of code and tables gives 57,893 bytes on ESP32-S3. Budget separately for drivers, stack, UI and playback buffers.
+
+### Isolating a problem
+
+Compare the generated reading with explicit kana for pronunciation issues. For prosody, fix the seed and change punctuation alone. Compare PCM at the same gain stage for clipping or low volume. If an ending disappears, count the submitted samples, inspect queue underruns and wait for DMA to finish. Run `node checks/test-readings.cjs`, `node checks/test-wasm.cjs` and `node cli/test.cjs` to check each layer. See the [device example](../m5stickS3/README-M5.md#english) for streaming diagnostics.

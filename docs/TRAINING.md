@@ -1,5 +1,7 @@
 # 6人の声をマイコンに収めるまで
 
+[English ↓](#english)
+
 「りん」の声づくりは、ゲーム用に作った「天狗のこまち」の台詞から始まりました。短い決め台詞は気に入っていたのに、別の文章を小さな合成器で読ませると、途端に平板に聞こえました。そこで、**どんな声で話すか、どんな調子で話すか、どんな音を作るか**を分けて実験しました。
 
 このページは、公開した重みを作ったときの開発記録です。リポジトリには、学習済みの共通行列、6人の声のデータ、推論コード、動作確認用の音声が入っています。学習に用いた元音声一式、初期の教師モデル、全工程を自動実行する環境は同梱していません。下に、同じ設計を別の素材で試すための手順もまとめました。
@@ -144,3 +146,17 @@ speaker_bias = common_bias[layer, k] + bias_delta[voice, layer, k]
 [PyTorch の参考実装と C++ への変換](../training/README.md) を用意しました。自分の音響特徴量を使う方法と、架空の数値で学習と量子化の動作だけを確認する方法があります。
 
 [最終層の160個の係数を学習する実験](../experiments/README.md) では、既存の2人の出力から混合した目標値を作り、1人用ヘッダーを生成します。新規話者の録音や元の学習用音声を用意せずに、学習結果が波形に与える影響を確認できます。
+
+## English
+
+### How the six voices were made
+
+Kotone started with Komachi, a game character whose voice became Rin. We generated reference lines with Irodori-TTS and studied how timing, pitch and timbre changed across phrases. The training set contained 89 lines for Komachi and seven for each of 32 additional voices, giving 313 utterances and 110,846 frames. Rin also uses features predicted by an earlier prototype.
+
+We aligned phonetic labels with the audio to associate each 8 ms frame with a sound and its neighbors. The acoustic targets describe harmonic energy and aperiodic noise. The network learns to predict these features from the phonetic context, timing and pitch. Kotone’s own signal generator turns the predictions into sound. The reference models are only needed to create the examples.
+
+The team trained a shared network across 33 voices. Four quantized matrices use 27,040 bytes in total. Speaker-specific scaling, offsets and controls take 2,696 bytes per voice. Listening tests guided the choice of six voices with different timbres and delivery, including a whisper. Compare the [same sentence](../samples/Kotone-Nano-Common.wav) with the [individual lines](https://chihaya369.github.io/kotone-tts/docs/guide.html?lang=en). Changing a seed varies delivery but cannot reliably correct a misreading.
+
+### Reproducing the experiments
+
+The original reference corpus and teacher checkpoints are unavailable in this repository. Start with [your own aligned features](../training/README.md#english) or [fit the final layer](../experiments/README.md#english) using only the bundled weights. Use material you have permission to process. Keep evaluation utterances separate, listen for missing consonants and clipping, and record the input, seed, settings and output waveform for comparison.

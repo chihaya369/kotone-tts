@@ -1,5 +1,7 @@
 # Kotone-TTS ｜ 音声の制作、使用ツールと第三者ライセンス
 
+[English ↓](#english)
+
 ## 6人の声ができるまで
 
 キャラクターの声質や話し方を文章で指定して、Irodori-TTS で学習用の音声を合成しました。この音声から音の特徴を抽出し、Kotone 用の小型モデルを学習させました。「りん」の学習には、前身の試作モデルが予測した音の特徴も使っています。
@@ -275,3 +277,11 @@ Public Domain Dataです。使用・変更・配布に関しては一切の制�
 
 
 ~~~
+
+## English
+
+### Sources and acknowledgments
+
+The team used text descriptions of voices and delivery to generate reference speech with Aratako’s Irodori-TTS v5 Small, DeNA’s four-step distilled model and Japanese decoder, and speech.cpp. The model links, revisions and original notices are listed above. NumPy and PyTorch were used to train the compact Kotone model on extracted features. Rin also uses predictions from an earlier prototype. The distributed audio examples are synthesized with Kotone. Studio draws the character portraits in code.
+
+The M5StickS3 example adapts a Muse Gadget SDK driver and uses ESP-IDF and esp_codec_dev. See the [device notices](m5stickS3/licences) for Apache 2.0 and font license texts. The browser and CLI reading dictionary contains adapted Mozc and IPAdic data. Retain the relevant redistribution notices above and in the dictionary header. Respect the rights of others and avoid misrepresenting generated speech as a real person’s words.

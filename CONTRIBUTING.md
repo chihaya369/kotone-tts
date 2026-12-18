@@ -1,5 +1,7 @@
 # ことねを一緒に育てる
 
+[English ↓](#english)
+
 「ここが聞き取りにくい」という一言からでも参加できます。日本語・英語のどちらでも歓迎します。
 
 ## 読みや音を報告する
@@ -40,3 +42,21 @@
 波形の一致テストは意図した改善にも反応します。見本を更新する前に、語頭と語尾、無音の長さ、割れ、発音の変化を確認します。音量が違うと判断しづらいので、試聴時は音量を合わせてください。学習データを追加するときは、出典と許諾範囲を先に確認します。第三者の録音やモデルをそのまま Pull Request に含めないでください。
 
 プロジェクト独自部分への貢献は [MIT](LICENSE) で共有します。第三者のコードを使う場合は、出典とライセンスを添えてください。
+
+## English
+
+### Contributing
+
+For a pronunciation issue, include a short public example, the displayed reading, the expected sound, voice code or name and seed, browser or board, version and reproduction steps. For dropouts, say whether they occur at the beginning, middle or end. Remove personal text, device backups and credentials.
+
+Run `python checks/verify.py` with Python 3, Node.js and a C++17 compiler. Set CXX if necessary. To check browser changes with Chrome and Playwright, run the following commands from the project root.
+
+~~~sh
+python studio/build.py
+node docs/build-guide.cjs
+node checks/test-studio.cjs
+node checks/test-lab.cjs
+node checks/test-guide.cjs
+~~~
+
+Keep the Japanese and English interfaces aligned. For audio changes, compare identical inputs and seeds before and after, report how the sound changed and check the C++, WASM and M5 copies. Include the source and redistribution terms for new materials. Describe the expected behavior, test results and any limits in the pull request.

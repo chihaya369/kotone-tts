@@ -3,8 +3,16 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),sharp=require('sharp');
 const dir=path.join(__dirname,'..');
 const square=process.argv.includes('--square');
+const en=!square&&process.argv.includes('--en');
+const translations=en?require('./figures-en.json'):{};
+function caption(text){
+  if(!en||!/[ぁ-龥]/.test(text))return text;
+  if(translations[text])return translations[text];
+  if(['今日は晴れです。','きょう<em>わ</em>はれです。'].includes(text))return text;
+  throw Error('Missing English figure label: '+text);
+}
 const width=square?1200:1600, height=square?1200:1000;
-const dst=path.join(dir,'build','art',square?'square':'images');
+const dst=path.join(dir,'build','art',square?'square':en?'images-en':'images');
 fs.mkdirSync(dst,{recursive:true});
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 const cast=JSON.parse(html.split('const cast=')[1].split('];')[0]+']');
@@ -16,7 +24,7 @@ async function capture(browser) {
   const ctx=await browser.newContext({viewport:{width:1200,height:980},offline:true,deviceScaleFactor:2});
   await ctx.route('https://demo.invalid/**',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:html}));
   const p=await ctx.newPage();
-  const url='https://demo.invalid/kotone-tts/';
+  const url='https://demo.invalid/kotone-tts/'+(en?'?lang=en':'');
   await p.goto(url);
   await p.evaluate(()=>document.fonts.ready);
   pics=await p.locator('.persona canvas').evaluateAll(list=>list.map(c=>c.toDataURL()));
@@ -30,7 +38,7 @@ async function capture(browser) {
   await cap('.listen','listen');
   await p.goto(url+'#voice=K6-00DK1-SRGVS-TA6K');
   await p.reload();
-  await p.locator('#nickname').fill('しずかなこ');
+  await p.locator('#nickname').fill(en?'Shizukanako':'しずかなこ');
   await p.locator('#nickname').blur();
   await cap('.tune','tune');
   await cap('.files','files');
@@ -50,7 +58,7 @@ b,strong{font-weight:750}em{font-style:normal;color:${red};font-weight:740}
 let screens=[];
 const pos=(x,y,style='')=>`left:${x}px;top:${y}px;${style}`;
 const box=(x,y,w,h,col,style='')=>`<div style="${pos(x,y,style)};width:${w}px;height:${h}px;background:${col}"></div>`;
-const t=(x,y,z,s,style='',c='')=>`<div class="txt ${c}" style="${pos(x,y)}font-size:${z}px;${style}">${s}</div>`;
+const t=(x,y,z,s,style='',c='')=>`<div class="txt ${c}" style="${pos(x,y)}font-size:${z}px;${style}">${caption(s)}</div>`;
 const m=(x,y,z,s,style='')=>t(x,y,z,s,style,'mn');
 const mid=(x,y,w,z,s,style='',c='')=>t(x,y,z,s,`width:${w}px;text-align:center;${style}`,c);
 const rule=(x,y,w,c=soft,h=1.6)=>box(x,y,w,h,c);
@@ -63,7 +71,7 @@ const repeat=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('');
 // Keep the bell and lettering together, including when rendering offline.
 const logoSrc='data:image/svg+xml;base64,'+fs.readFileSync(path.join(dir,'studio/brand/Kotone-TTS.svg')).toString('base64');
 const logo=(x=74,y=47)=>`<img class="wordmark" alt="Kotone-TTS" src="${logoSrc}" style="${pos(x-4,y-6)}width:392px;height:auto">`;
-const header=(i,part,heading,size=62)=>logo()+t(761,47,28,part,'width:760px;text-align:right;letter-spacing:.085em;font-weight:600;color:'+red)+rule(74,125,1452,gold)+dia(1524,126,11)+m(72,147,size,heading);
+const header=(i,part,heading,size=62)=>logo()+t(761,47,28,part,'width:760px;text-align:right;letter-spacing:.085em;font-weight:600;color:'+red)+rule(74,125,1452,gold)+dia(1524,126,11)+m(72,147,en&&i===2?56:size,heading);
 const foot=(i,note='')=>rule(74,899,1452,gold)+dia(74,900)+t(77,923,25,note,'font-weight:520')+t(1345,914,34,`<em style="font-weight:500">${('0'+i).slice(-2)}</em>　/　10`,'text-align:right;width:177px;letter-spacing:.05em','latin');
 const num=(x,y,n,d=58,col=red)=>cir(x,y,d,col)+mid(x,y+d*.047,d,d*.56,n,'color:white','latin');
 const item=(x,y,n,h,a,z=29)=>num(x,y+6,n)+t(x+80,y-1,39,h,'font-weight:740')+t(x+81,y+72,z,a,'line-height:1.6');
@@ -93,7 +101,7 @@ section(1,'kotone',
 section(2,'voices',header(2,'声の図鑑','六人のつくも神、どの声が好き？')+
 rule(800,275,1.5,soft,550)+repeat(2,i=>rule(74,448+i*199,693)+rule(835,448+i*199,691))+
 repeat(6,i=>{let x=i>=3?844:76, y=265+i%3*199, c=cast[i];let q=['おはちは！　あれれ？<br>また二度寝するの？','おかえりやす。<br>まあ、お茶でもどうどす？','しーっ。眠るまで、<br>そばにいるね。','よし、いくぞ！<br>せーの、どん！','鍵は閉めたぞ。<br>安心して、寝ろ。','もう一回！<br>次は、ぼくが勝つからね！'][i];
-return spirit(i,x,y+8,154)+m(x+192,y-6,42,c.name)+t(x+370,y+12,25,c.object+'・'+['女の子','京ことば','ささやき','男性','男性','男の子'][i],'color:'+red+';font-weight:660')+t(x+194,y+65,30,q,'line-height:1.56')})+
+return spirit(i,x,y+8,154)+m(x+192,y-6,42,c.name)+t(x+(en?389:370),y+12,25,c.object+'・'+['女の子','京ことば','ささやき','男性','男性','男の子'][i],'color:'+red+';font-weight:660')+t(x+194,y+65,30,q,'line-height:1.56')})+
 foot(2,'「決め台詞」では一人ずつ違う文を、「おかえり」では全員が同じ文を読みます。'));
 section(3,'studio',header(3,'ブラウザで試す','最初のひとことを、聴いてみよう。')+
 rule(75,272,761,black,3)+shot('listen',75,287,745)+
@@ -102,7 +110,7 @@ rule(898,444,628)+item(894,466,'2','言葉を入力して再生','「読ませ�
 rule(898,644,628)+item(894,670,'3','音声を保存','「WAV保存」で音声を保存できます。<br>再生する前に押しても大丈夫です。',28)+
 foot(3,'ZIP を展開し、index.html を Chrome で開けば、ネットに接続せずに使えます。'));
 section(4,'mix',header(4,'声をつくる','りんに、こはるを少し混ぜる。')+
-spirit(0,95,270,136)+spirit(1,496,270,136)+m(259,300,48,'りん')+m(649,300,46,'こはる')+t(390,293,52,'＋','color:'+gold)+
+spirit(0,95,270,136)+spirit(1,496,270,136)+m(259,300,48,'りん')+m(en?646:649,300,en?39:46,'こはる')+t(390,293,52,'＋','color:'+gold)+
 box(84,434,396,16,red)+box(480,434,324,16,black)+t(84,460,30,'りん　55%','font-weight:700;color:'+red)+t(479,460,30,'こはる　45%','width:325px;text-align:right;font-weight:700')+
 tag(86,541,'作例　しずかなこ')+t(82,615,30,'りんを選んで「混ぜる声」をこはるに。<br>右の数値に合わせると再現できます。','line-height:1.62')+
 rule(84,747,720)+t(82,777,28,'<b>声ガチャ</b>　　　声質と話し方を変える<br><b>抑揚ガチャ</b>　　シードだけを変える','line-height:1.66')+
@@ -207,7 +215,7 @@ async function render() {
     const p=await b.newPage({viewport:{width,height},offline:true});
     for(const {id,content,slug} of screens){
       const name=String(id).padStart(2,'0')+'-'+slug+'.png';
-      await p.setContent('<!doctype html><html lang="ja"><meta charset="utf-8"><style>'+css+'</style><body><main>'+content+'</main></body></html>');
+      await p.setContent('<!doctype html><html lang="'+(en?'en':'ja')+'"><meta charset="utf-8"><style>'+css+(en?'.mn{font-family:Georgia,serif;letter-spacing:0}.txt{font-family:Arial,sans-serif}.txt.mn,.txt.latin{font-family:Georgia,serif}':'')+'</style><body><main>'+content+'</main></body></html>');
       await p.evaluate(()=>document.fonts.ready);
       await p.locator('.wordmark').evaluate(img=>img.decode());
       const issues=await p.evaluate(()=>{
@@ -228,7 +236,7 @@ async function render() {
         return errors;
       });
       if(issues.length)console.warn('Check the text layout:',issues);
-      await sharp(await p.screenshot({type:'png'})).png({compressionLevel:9}).toFile(path.join(dst,name));
+      await sharp(await p.screenshot({type:'png'})).png({compressionLevel:9,palette:en,colours:128,dither:0}).toFile(path.join(dst,name));
       console.log(name);
     }
   } finally {await b.close()}

@@ -1,10 +1,12 @@
 # 更新履歴
 
+[English ↓](#english)
+
 ## 0.9.3 β　研究・電子工作と漢字読み
 
 - スタジオと技術ページの共通入口を追加。技術ページでは6人の試聴、波形表示、合成時間の計測、WAV保存ができます。
 - Web と CLI に読み辞書とルビ指定を追加。C++・WASM・話者データは従来通りです。
-- 元の単独版 Kotone-Studio.html は変更せずに残しました。
+- 従来版 Kotone-Studio.html の合成処理を維持し、表示と内蔵の音声付き図解を日英対応にしました。
 
 ### スタジオのリニューアル
 
@@ -47,3 +49,14 @@
 
 - りん、こはる、さよ、いぶき、しぐれ、くるりの6人を選定。
 - ブラウザ、Node.js、汎用 C++17、M5StickS3 用の開発例を収録。
+
+## English
+
+### Release history
+
+- **0.9.3 β** adds Research & Hardware, local kanji readings, pronunciation overrides, English interface controls and an English edition of all ten audio guide diagrams. The original synthesis engine, six voices and M5StickS3 program remain unchanged. The classic standalone edition retains its original reading behavior and now includes the bilingual guide.
+- **0.9.3-beta.2** introduces the red bell and Kotone wordmark.
+- **0.9.3-beta.1** adds the single-voice C++17 kit and links between the website, audio guide and Shizukanako preset.
+- **0.9.2** introduces the illustrated audio guide and updated Studio design.
+- **0.9.1** prepares the public GitHub release.
+- **0.9.0** is the initial trial edition.

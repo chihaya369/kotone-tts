@@ -3,7 +3,7 @@
 'use strict';
 const english=%english%;
 const button=document.getElementById('language');
-const roots=['portals','studioView','lab'].map(id=>document.getElementById(id));
+const roots=['portals','studioView','lab'].map(id=>document.getElementById(id)).filter(Boolean);
 const storageKey='kotone.language';
 const originalTitle=document.title;
 const attrs=['title','aria-label','placeholder'];
@@ -20,6 +20,7 @@ function translate(s){
  if(s.endsWith('をお気に入りから外す'))return 'Remove '+s.split('をお気に入りから外す')[0]+' from favorites';
  if(s.endsWith('のつくも神'))return s.slice(0,-5)+' spirit';
  if(s.startsWith('「')){
+  if(s.includes('」の読みがわかりません。ひらがな'))return 'Use hiragana or katakana for “'+s.slice(1,s.indexOf('」の読み'))+'”.';
   if(s.includes('」の読みがわかりません'))return 'Unknown reading for “'+s.slice(1,s.indexOf('」の読み'))+'”. Try kana or add a reading like 地名《ちめい》.';
   return s.replace(/^「(.+)」(?:の設定)?を開きました。$/,(_,n)=>'Opened “'+names(n)+'”.')
           .replace(/^「(.+)」をお気に入りに追加しました。$/,(_,n)=>'Added “'+names(n)+'” to favorites.');
@@ -82,6 +83,13 @@ function setLanguage(lang){
  document.title=window.kotoneLabel(originalTitle);
  for(const a of document.querySelectorAll('a[href^="https://github.com/chihaya369/kotone-tts"]'))
   a.hash=active?'english':'';
+ for(const a of document.querySelectorAll('a[href^="docs/guide.html"],a[href^="../docs/guide.html"]'))
+  a.href='docs/guide.html?lang='+document.documentElement.lang;
+ for(const a of document.querySelectorAll('#papers a[href$=".md"],#papers a[data-doc]')){
+  a.dataset.doc ||= a.getAttribute('href');
+  const doc=a.dataset.doc;
+  a.href=/^https?:$/.test(location.protocol)?'https://github.com/chihaya369/kotone-tts/blob/main/'+doc+(active?'#english':''):doc;
+ }
  button.lang=active?'ja':'en';
  button.textContent=active?'日本語':'English';
  for(const root of roots){
@@ -102,4 +110,9 @@ button.onclick=()=>{
 let lang=new URLSearchParams(location.search).get('lang');
 if(lang!=='ja'&&lang!=='en')try{lang=localStorage.getItem(storageKey)}catch{}
 setLanguage(lang);
+if(location.hash==='#about'){
+ const about=document.getElementById('about');
+ about.open=true;
+ about.scrollIntoView();
+}
 })();

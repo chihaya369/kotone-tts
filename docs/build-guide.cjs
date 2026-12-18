@@ -75,14 +75,18 @@ function data() {
  tracks.hare={src:wav(weatherSample()).toString('base64')};
  return {items,tracks,labels,common};
 }
-function paths(){
- const dir=path.resolve(root,'docs/images');
+function paths(folder='docs/images'){
+ const dir=path.resolve(root,folder);
  const files=fs.readdirSync(dir).filter(n=>/^(?:0[1-9]|10)-.+\.png$/i.test(n)).sort();
  assert.equal(files.length,10);
  return files.map((n,i)=>{assert.equal(+n.slice(0,2),i+1);return fs.readFileSync(path.join(dir,n))});
 }
 function build(images=paths()){
  const context=data();
+ const english=json('docs/guide-en.json');
+ english.images=paths('docs/images/en').map(b=>'data:image/png;base64,'+b.toString('base64'));
+ assert.equal(english.labels.length,context.labels.length);
+ assert.equal(english.lines.length,context.items.length);
  const logo=read('studio/brand/Kotone.svg').toString('utf8').trim();
  const favicon=read('studio/brand/Suzu-Small.svg').toString('base64');
  context.images=images.map(b=>'data:image/png;base64,'+b.toString('base64'));
@@ -172,10 +176,24 @@ aside{padding-top:7px}#modes{margin-bottom:5px}#modes button{min-height:40px}
 .solo small{display:none}.solo span{font-size:14px}.solo svg{position:absolute;right:3px;top:7px;width:11px}
 #bonus{margin-top:10px}#now{margin-top:13px}#quote{font-size:16px}.meter{margin-top:10px}footer{margin:16px 0;align-items:start;flex-direction:column-reverse}#later{width:100%;border:1px solid var(--hair)}}
 @media(max-width:370px){body{padding:0 10px}.pager{gap:6px}#ind{display:none}.solo img{width:37px}.toolbar{gap:3px;padding:0 5px}.toolbar .line{gap:2px}}
+#language{min-height:34px;border:1px solid var(--hair);border-radius:20px;padding:4px 13px;font-size:13px;color:var(--red)}
+#language:hover{border-color:var(--red);background:#fff7f3}
+#translation{font-size:15px;line-height:1.45;margin-top:4px;color:#574e43}
+html[lang=en] h1,html[lang=en] h2{letter-spacing:0}
+html[lang=en] #story p{line-height:1.6}
+html[lang=en] #quote{min-height:0;font-size:16px}
+html[lang=en] .solo span{font-size:14px}
+html[lang=en] .select select{width:200px}
+html[lang=en] #modes button{font-size:13px}
+html[lang=en] .solo small{letter-spacing:0}
+@media(max-width:1060px){.brand{gap:8px}.brand svg{width:126px}.pager{gap:9px}}
+@media(max-width:760px){.brand svg{width:104px}.pager{gap:6px}#language{padding-inline:9px}#prev,#next{width:40px}}
+@media(max-width:660px){.brand{justify-content:space-between}.brand h1{margin:0 auto 0 2px;padding-left:10px;letter-spacing:0;font-size:14px}.brand svg{width:clamp(94px,29vw,135px)}html[lang=en] .select select{width:100%}#story h2{line-height:1.35}}
+@media(max-width:370px){.brand h1{font-size:12px;padding-left:5px}.brand{gap:5px}#language{font-size:12px;padding:3px 8px}}
 </style>
 </head>
 <body>
-<header><div class="brand">${logo}<h1>声でめくる図解帖</h1></div>
+<header><div class="brand">${logo}<h1>声でめくる図解帖</h1><button id="language" lang="en">English</button></div>
 <nav class="pager" aria-label="ページを選ぶ"><label class="select"><select id="toc" aria-label="目次"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></label><span id="ind"></span><button id="prev" aria-label="前のページ"></button><button id="next" aria-label="次のページ"></button></nav>
 </header>
 <main>
@@ -190,21 +208,23 @@ aside{padding-top:7px}#modes{margin-bottom:5px}#modes button{min-height:40px}
 <div id="voices"></div>
 <div id="bonus"></div>
 <div id="now"><div class="row"><span id="speaker" role="status"></span><span id="elapsed"></span></div>
-<p id="quote"></p><div class="meter"><div id="progress"></div></div>
+<p id="quote" lang="ja"></p><p id="translation" lang="en" hidden></p><div class="meter"><div id="progress"></div></div>
 <button id="stop" disabled>停止</button></div>
 </aside></main>
-<footer><a id="studioLink" hidden href="../" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:650">スタジオで声を作る ↗</a><span>Kotone-TTS　制作・ちはや<br>試聴用の音声は、ことねで合成しました。</span><button id="later"></button></footer>
+<footer><a id="studioLink" hidden href="../" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:650">スタジオで声を作る ↗</a><span id="credits">Kotone-TTS　制作・ちはや<br>試聴用の音声は、ことねで合成しました。</span><button id="later"></button></footer>
 <dialog id="large" aria-label="図の拡大表示"><div class="toolbar row"><div class="line"><button id="smaller" aria-label="縮小">−</button><button id="fit">全体表示</button><button id="bigger" aria-label="拡大">＋</button></div><button id="close" autofocus>閉じる</button></div><div id="viewer"><img id="full" alt=""></div></dialog>
 <script>
 'use strict';
 const {items,tracks,labels,images,common}=${JSON.stringify(context).replaceAll("<","\\u003c")};
+const english=${JSON.stringify(english).replaceAll("<","\\u003c")};
+let en=false,shown='main';
 const $=id=>document.getElementById(id);
 const two=n=>('0'+n).slice(-2);
 const svg=(d,stroke=false)=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'" '+(stroke?'fill="none" stroke="currentColor" stroke-width="2"':'fill="currentColor"')+'/></svg>';
 const right=svg('M3 12h18m-8-8 8 8-8 8',true),play=svg('M5 3L21 12 5 21z'),square=svg('M5 5h14v14H5z');
 $('prev').innerHTML=svg('M21 12H3m8-8-8 8 8 8',true);
 $('next').innerHTML=right;
-$('all').innerHTML=play+'全員を順に';
+$('all').innerHTML=play+(en?'Play all':'全員を順に');
 $('stop').innerHTML=square+'停止';
 const urls={};
 function source(type,index){
@@ -223,7 +243,11 @@ function source(type,index){
 let current=0,mode='main',active=null,selected=0,raf=0;
 const player=new Audio();
 function display(type,i){
- $('speaker').textContent=type==='mix'?'しずかなこ':type==='hare'?'りん':items[i].name;
+ shown=type;
+ $('speaker').textContent=en?(type==='mix'?'Shizukanako':english.names[type==='hare'?0:i]):
+    type==='mix'?'しずかなこ':type==='hare'?'りん':items[i].name;
+ $('translation').hidden=!en;
+ $('translation').textContent=type==='main'?english.lines[i]:type==='hare'?english.hare:english.common;
  $('quote').textContent=type==='main'?items[i].line:type==='hare'?'今日は晴れです。':common;
 }
 // Reuse the Studio character art without depending on external images.
@@ -237,7 +261,7 @@ const solos=items.map((s,i)=>{
 function clearActive(){
  cancelAnimationFrame(raf);active=null;
  for(const b of solos)b.classList.remove('on');
- $('all').innerHTML=play+'全員を順に';$('stop').disabled=true;
+ $('all').innerHTML=play+(en?'Play all':'全員を順に');$('stop').disabled=true;
  for(const b of $('bonus').children){b.classList.remove('on');b.innerHTML=play+b.dataset.text}
 }
 function stop(){
@@ -265,7 +289,7 @@ function playTrack(type,index){
  const target=active={type,index};
  const isSet=Boolean(tracks[type].parts);
  if(isSet){
-  if(index===-1)$('all').innerHTML=square+'全員を停止';
+  if(index===-1)$('all').innerHTML=square+(en?'Stop all':'全員を停止');
   selected=Math.max(0,index);
   solos[selected].classList.add('on');
  }else{
@@ -274,10 +298,10 @@ function playTrack(type,index){
  display(type,selected);
  $('stop').disabled=false;
  player.src=source(type,index);
- player.play().then(()=>{if(active===target)tick()}).catch(()=>{if(active===target){stop();$('speaker').textContent='再生できません。ブラウザで開き直してください。'}});
+ player.play().then(()=>{if(active===target)tick()}).catch(()=>{if(active===target){stop();$('speaker').textContent=en?'Playback failed. Reopen the guide in your browser.':'再生できません。ブラウザで開き直してください。'}});
 }
 $('stop').onclick=stop;
-player.onended=()=>{if(!player.ended)return;clearActive();$('progress').style.transform='scaleX(1)';$('elapsed').textContent='再生終了'};
+player.onended=()=>{if(!player.ended)return;clearActive();$('progress').style.transform='scaleX(1)';$('elapsed').textContent=en?'Finished':'再生終了'};
 $('all').onclick=()=>playTrack(mode,-1);
 function choose(type){
  stop();mode=type;
@@ -285,26 +309,72 @@ function choose(type){
  display(mode,selected);
 }
 for(const name of ['main','common'])$(name).onclick=()=>choose(name);
-labels.forEach(([s],i)=>$('toc').add(new Option(two(i+1)+'　'+s,i)));
-function page(i){
+const originalCredits=$('credits').innerHTML;
+function language(lang){
+ en=lang==='en';
+ document.documentElement.lang=en?'en':'ja';
+ document.title=en?'Kotone-TTS | Illustrated audio guide':'Kotone-TTS｜声でめくる図解帖';
+ $('language').textContent=en?'日本語':'English';
+ $('language').lang=en?'ja':'en';
+ for(const [selector,ja,eng] of [
+  ['h1','声でめくる図解帖','Audio guide'],['.note','Kotone　音声付き図解','Kotone · Illustrated guide'],
+  ['.head h2','六人の声を聴く','Six voices'],['#main','決め台詞','Signature lines'],['#common','おかえり','Welcome'],
+  ['#fit','全体表示','Fit'],['#close','閉じる','Close'],['#studioLink','スタジオで声を作る ↗','Open Studio ↗']
+ ])document.querySelector(selector).textContent=en?eng:ja;
+ for(const [selector,ja,eng] of [
+  ['nav','ページを選ぶ','Choose a page'],['#toc','目次','Contents'],['#prev','前のページ','Previous page'],
+  ['#next','次のページ','Next page'],['#sheet','図を拡大表示','Enlarge diagram'],['aside','音声の試聴','Japanese audio samples'],
+  ['#modes','台詞を選ぶ','Choose a script'],['#large','図の拡大表示','Enlarged diagram'],
+  ['#smaller','縮小','Zoom out'],['#bigger','拡大','Zoom in']
+ ])document.querySelector(selector).setAttribute('aria-label',en?eng:ja);
+ $('credits').innerHTML=en?'Kotone-TTS by Chihaya<br>All samples synthesized with Kotone.':originalCredits;
+ $('zoom').lastChild.textContent=en?'Enlarge':'図を拡大';
+ $('stop').innerHTML=square+(en?'Stop':'停止');
+ const playingAll=active&&active.index===-1&&tracks[active.type].parts;
+ $('all').innerHTML=playingAll?square+(en?'Stop all':'全員を停止'):play+(en?'Play all':'全員を順に');
+ if(['再生終了','Finished'].includes($('elapsed').textContent))$('elapsed').textContent=en?'Finished':'再生終了';
+ solos.forEach((b,i)=>{
+  const span=b.querySelector('span');
+  span.firstChild.textContent=en?english.names[i]:items[i].name;
+  span.querySelector('small').textContent=en?english.objects[i]:items[i].object;
+ });
+ $('toc').replaceChildren();
+ (en?english.labels:labels).forEach(([s],i)=>$('toc').add(new Option(two(i+1)+'　'+s,i)));
+ page(current,true);
+ display(shown,selected);
+}
+$('language').onclick=()=>{
+ const lang=en?'ja':'en';
+ language(lang);
+ try{localStorage.setItem('kotone.language',lang)}catch{}
+ try{
+  const url=new URL(location.href);
+  if(url.protocol!=='blob:'){url.searchParams.set('lang',lang);history.replaceState(history.state,'',url)}
+ }catch{}
+};
+function page(i,keepPlayback=false){
  if(i<0||i>=labels.length)return;
  current=i;
  const studio=location.protocol==='file:'?'../index.html':'../';
- $('studioLink').href=studio+(i===3||i===4?'#voice=K6-00DK1-SRGVS-TA6K':'');
- const [tag,title,desc]=labels[i];
- $('plate').src=images[i];$('plate').alt=title+'　'+desc;
+ $('studioLink').href=studio+(en?'?lang=en':'?lang=ja')+(i===3||i===4?'#voice=K6-00DK1-SRGVS-TA6K':'');
+ const pages=en?english.labels:labels;
+ const [tag,title,desc]=pages[i];
+ $('plate').src=(en?english.images:images)[i];$('plate').alt=title+'　'+desc;
  $('ind').innerHTML='<b>'+two(i+1)+'</b> / '+labels.length;
  $('toc').value=i;
  $('prev').disabled=i===0;$('next').disabled=i===labels.length-1;
- $('later').innerHTML=(i===labels.length-1?'最初へ戻る':'次へ　'+labels[i+1][0])+right;
+ $('later').innerHTML=(i===pages.length-1?(en?'Back to start':'最初へ戻る'):(en?'Next · ':'次へ　')+pages[i+1][0])+right;
  $('story').querySelector('h2').textContent=title;
  $('story').querySelector('p').textContent=desc;
  $('story').querySelector('code').textContent=i===4?'K6-00DK1-SRGVS-TA6K':'';
  $('bonus').replaceChildren();
  if(i===3||i===4||i===8){
-  const b=document.createElement('button');b.dataset.text=i===8?'「今日は晴れです。」を聴く':'「しずかなこ」を聴く';b.innerHTML=play+b.dataset.text;
+  const b=document.createElement('button');b.dataset.text=en?(i===8?'Play “It’s sunny today”':'Play Shizukanako'):(i===8?'「今日は晴れです。」を聴く':'「しずかなこ」を聴く');
+  const on=keepPlayback&&active&&active.type===(i===8?'hare':'mix');
+  b.classList.toggle('on',Boolean(on));b.innerHTML=(on?square:play)+b.dataset.text;
   b.onclick=()=>playTrack(i===8?'hare':'mix',-1);$('bonus').append(b);
  }
+ if(keepPlayback)return;
  selected=0;choose([2,3,4].includes(i)?'common':'main');
  window.scrollTo(0,0);
 }
@@ -320,7 +390,7 @@ function resize(n){
  $('bigger').disabled=size>=3200;$('smaller').disabled=size<=Math.min(1600,v.clientWidth);
 }
 $('sheet').onclick=$('zoom').onclick=()=>{
- $('full').src=images[current];$('full').alt=$('plate').alt;$('large').showModal();size=0;
+ $('full').src=(en?english.images:images)[current];$('full').alt=$('plate').alt;$('large').showModal();size=0;
  resize(Math.min(1600,Math.max(1000,$('viewer').clientWidth*1.27)));$('viewer').scrollTo(0,0);
 };
 $('close').onclick=()=>$('large').close();
@@ -334,7 +404,10 @@ window.onkeydown=e=>{
  if(e.key==='Escape')stop();
 };
 if(/^https?:$/.test(location.protocol)||location.protocol==='file:'&&location.pathname.endsWith('/docs/guide.html'))$('studioLink').hidden=false;
-page(0);
+let lang=new URLSearchParams(location.search).get('lang');
+if(location.protocol==='blob:')lang=new URLSearchParams(location.hash.slice(1)).get('lang');
+if(!['ja','en'].includes(lang))try{lang=localStorage.getItem('kotone.language')}catch{}
+language(lang);
 </script>
 </body></html>`;
 }

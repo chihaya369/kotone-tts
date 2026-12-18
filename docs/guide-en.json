@@ -1,0 +1,80 @@
+{
+  "labels": [
+    [
+      "Overview",
+      "Tiny devices. Six voices.",
+      "Kotone turns phonetic Japanese kana into speech on your device. Choose Rin, the bell spirit, to hear your first line. All the samples here are in Japanese. English translations appear below the player."
+    ],
+    [
+      "Meet the voices",
+      "Six objects come to life",
+      "When the antique shop closes, six spirits called tsukumogami wake up. Choose Signature lines to hear their personalities, then Welcome to compare the same sentence across all six voices."
+    ],
+    [
+      "First words",
+      "Make Kotone say something",
+      "Choose a voice in Studio. Enter Japanese text, then select Play voice. If a word sounds wrong, enter it phonetically in kana or specify its reading, as in 日本橋《にっぽんばし》."
+    ],
+    [
+      "Blend voices",
+      "What happens when you mix two voices?",
+      "Shizukanako blends 55% Rin with 45% Koharu and adjusts pitch and speed. Listen to Rin, Koharu and the blend reading the same line."
+    ],
+    [
+      "Save & share",
+      "Send a voice to a friend",
+      "Share a WAV for the audio or a voice code for the settings. To recreate Shizukanako, paste this code under My voices in Studio and select Apply."
+    ],
+    [
+      "M5StickS3",
+      "Compare voices with two buttons",
+      "Press A on the front to play or stop. Press B on the side to hear the next voice. Hold both buttons to switch between signature lines and the shared greeting."
+    ],
+    [
+      "C++ export",
+      "Put your voice on a board",
+      "In Studio, choose Voice kit (ZIP) to export your voice, the shared model and the engine. Extract the archive and follow README.md. The single voice uses ID 0."
+    ],
+    [
+      "Footprint",
+      "What fits in 57.9 KB?",
+      "Six voices share one set of weights. Each voice needs about 2.7 KB. The ESP32-S3 engine and all six voices total 57,893 bytes. The display, drivers and PC dictionary are separate."
+    ],
+    [
+      "Synthesis",
+      "How “It’s sunny today” becomes sound",
+      "Rin reads 今日は晴れです。 as きょうわはれです。 The engine generates 183 frames of 8 ms each. Together they make 1.464 seconds of audio, including silence."
+    ],
+    [
+      "Training",
+      "From reference speech to six voices",
+      "We trained the compact acoustic model on 313 samples from 33 voices generated with Irodori-TTS. On the microcontroller, Kotone synthesizes each line locally."
+    ]
+  ],
+  "names": [
+    "Rin",
+    "Koharu",
+    "Sayo",
+    "Ibuki",
+    "Shigure",
+    "Kururi"
+  ],
+  "objects": [
+    "Bell",
+    "Teapot",
+    "Lantern",
+    "Drum",
+    "Brass key",
+    "Spinning top"
+  ],
+  "lines": [
+    "Morning! Wait, are you going back to sleep?",
+    "Welcome home. How about some tea?",
+    "Shh. I’ll stay with you until you fall asleep.",
+    "All right, here we go! Ready, set, boom!",
+    "I locked up. You can sleep easy.",
+    "One more round! I’ll win this time!"
+  ],
+  "common": "Welcome home. You’ve worked hard today!",
+  "hare": "It’s sunny today."
+}

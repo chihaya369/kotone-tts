@@ -11,6 +11,8 @@ tags:
 
 # Kotone-TTS Nano　モデルカード
 
+[English ↓](#english)
+
 日本語の短い案内や会話をマイコン上で合成するための6話者モデルです。ブラウザ版は [index.html](index.html) に、M5StickS3 の実装は [m5stickS3](m5stickS3/README-M5.md) にあります。Node.js 18 以降で試すには、展開したリポジトリのルートで次のコマンドを実行します。
 
 ~~~sh
@@ -33,3 +35,15 @@ M5StickS3 で起動時に6人の決め台詞を各1回処理した[計測記録]
 長文の区切り、アクセント、数詞や人名の読みには誤りが生じます。Web と CLI での入力と変換後の読みは各2,000字までです。用途に合わせて音声を確認してください。
 
 独自モデルと実装は [MIT](LICENSE)。読み辞書や同梱素材の条件は [第三者ライセンス](THIRD_PARTY.md) を参照してください。
+
+## English
+
+### Kotone-TTS Nano model card
+
+The six-voice model synthesizes short Japanese announcements and dialogue on microcontrollers. Input to C++ is phonetic kana. The browser and CLI normalize numbers and use longest-match dictionary lookup for kanji. Correct ambiguous readings with 日本橋《にっぽんばし》. Both text and reading have a limit of 2,000 UTF-16 code units. Output is 16 kHz, signed 16-bit mono PCM.
+
+The [shared weights](cpp/KotoneShared.inc) and [voice data](cpp/KotoneVoices.inc) run with [KotoneNano.cpp](cpp/KotoneNano.cpp). [Training](docs/TRAINING.md#english) used 110,846 frames from 313 synthetic utterances across 33 voices. The original corpus is unavailable here.
+
+The [M5StickS3 test](checks/bench-m5.tsv) synthesized one signature line per voice at 5.9–6.3× real time, including preparation and waveform checks. Repeated trials, first sound latency and comparative naturalness remain unmeasured. [Object sizes](checks/sizes.txt) give 57,893 bytes of code and data and 8,676 bytes of static RAM. Add drivers, display, stack and audio buffers separately. The desktop dictionary is outside this measurement.
+
+Review names, number readings, pitch accents and long-text boundaries for your application. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md#english).
