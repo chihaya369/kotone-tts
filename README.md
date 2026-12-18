@@ -5,13 +5,13 @@
   </picture>
 </h1>
 
-[音声スタジオ](index.html)　／　[研究・電子工作](index.html#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)
+[音声スタジオ](https://chihaya369.github.io/kotone-tts/)　／　[研究・電子工作](https://chihaya369.github.io/kotone-tts/#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)
 
-GitHub で閲覧中の方は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。従来版は [Kotone-Studio.html](Kotone-Studio.html) にそのまま保存しています。
+オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。従来版は [Kotone-Studio.html](Kotone-Studio.html) にそのまま保存しています。
 
 **Kotone-TTS（ことね）で、日本語を話す小さな道具を作ろう。** ESP32-S3 向けの合成エンジンと6人分の声で **約57.9 KB**。発音どおりのかなから、16 kHz の音声を端末内で合成します。
 
-[ブラウザで声を作る](index.html)　·　[6人の決め台詞を聴く](docs/guide.html)　·　[同じ文で比べる](samples/Kotone-Nano-Common.wav)　·　[声を聴ける図解帖](docs/guide.html)　·　[図解10枚](docs/GALLERY.md)　·　[English](README.en.md)
+[ブラウザで声を作る](https://chihaya369.github.io/kotone-tts/)　·　[6人の決め台詞を聴く](https://chihaya369.github.io/kotone-tts/docs/guide.html)　·　[同じ文で比べる](samples/Kotone-Nano-Common.wav)　·　[声を聴ける図解帖](https://chihaya369.github.io/kotone-tts/docs/guide.html)　·　[図解10枚](docs/GALLERY.md)　·　[English](README.en.md)
 
 [![小さな道具に、六人の声を。ESP32-S3 用の合成部分は6人込みで約57.9 KB。](docs/images/01-kotone.png)](docs/GALLERY.md)
 
@@ -19,7 +19,7 @@ GitHub で閲覧中の方は **Code → Download ZIP** で取得し、展開し�
 
 いつか、小さな人形に、毎朝違うことを話してほしい。そこで、入力した言葉をマイコン自身が声にする仕組みを作りました。ブラウザで好きな声を探して、同じ設定を電子工作に持ち込めます。
 
-オフラインでは ZIP を展開し、[index.html](index.html) の「音声付き図解」から [図解帖](docs/guide.html) を開けます。図をめくりながら、決め台詞と共通文を一人ずつ再生できます。
+オフラインでは ZIP を展開し、[index.html](index.html) の「音声付き図解」から [図解帖](https://chihaya369.github.io/kotone-tts/docs/guide.html) を開けます。図をめくりながら、決め台詞と共通文を一人ずつ再生できます。
 
 **図解から始める**　[6人と出会う](docs/GALLERY.md#voices)　·　[声を混ぜる](docs/GALLERY.md#mix)　·　[M5 の操作](docs/GALLERY.md#m5)　·　[小ささの秘密](docs/GALLERY.md#size)
 
@@ -27,14 +27,14 @@ GitHub で閲覧中の方は **Code → Download ZIP** で取得し、展開し�
 
 ![スタジオの声選択・試聴・調整画面。鈴のりん、急須のこはる、行灯のさよ、豆太鼓のいぶき、鍵のしぐれ、こまのくるり](docs/studio.png)
 
-1. [Kotone Nano Studio](index.html) を開きます。オフラインなら ZIP を展開し、ルートの **index.html** を PC の Chrome で開きます。ファイルはこの1枚で動きます。
+1. [Kotone Nano Studio](https://chihaya369.github.io/kotone-tts/) を開きます。オフラインなら ZIP を展開し、ルートの **index.html** を PC の Chrome で開きます。ファイルはこの1枚で動きます。
 2. 「決め台詞」→「6人を聴き比べる」。次は「おかえり」を選んで、同じ言葉で声の違いを聴いてみてください。
 3. 「おはちわ！ きょうわ、なにしてあそぶ？」など、好きな言葉を入れて「この声を聴く」。再生せずに「WAV保存」を押すこともできます。
 4. 「声ガチャ」で別の声を探したり、「混ぜる声」で2人の声を掛け合わせたりできます。ウェブ版では「この声のリンクをコピー」で共有できます。声の設定だけを渡し、名前や台詞は含めません。
 
 ![声をつくる画面。りんを選んで、こはるを45%混ぜた声の設定例](docs/images/04-mix.png)
 
-**試してほしい声**　[「しずかなこ」を開く。りんにこはるを45%混ぜて調整した声](index.html#voice=K6-00DK1-SRGVS-TA6K) ・ 声コード `K6-00DK1-SRGVS-TA6K` ・ [合成したWAV](checks/mix.wav)
+**試してほしい声**　[「しずかなこ」を開く。りんにこはるを45%混ぜて調整した声](https://chihaya369.github.io/kotone-tts/#voice=K6-00DK1-SRGVS-TA6K) ・ 声コード `K6-00DK1-SRGVS-TA6K` ・ [合成したWAV](checks/mix.wav)
 
 標準の設定でうまく読めない言葉は、聞こえてほしいとおりにかなで入力してください。ブラウザと CLI では 73,644 件の読み候補と専用の語彙で漢字を変換します。文脈や人名によって誤る場合は、日本橋《にっぽんばし》や ｜五月雨《さみだれ》のように読みを指定できます。辞書はマイコンには載せません。入力文と変換後の読みは各2,000字まで。長文の比較では冒頭だけを使い、「この声を聴く」では全文を再生します。入力文や音声の外部送信、API キー、マイクは不要です。
 

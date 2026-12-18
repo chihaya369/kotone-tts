@@ -1,4 +1,6 @@
-Open the extracted index.html for Studio or the technical demo (#lab). The original standalone Studio is preserved in Kotone-Studio.html. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
+[Open Studio](https://chihaya369.github.io/kotone-tts/) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/#lab)
+
+For offline use, open index.html from the extracted ZIP. The original standalone Studio is preserved in Kotone-Studio.html. Browser and CLI support a local Japanese reading dictionary. Override ambiguous readings with 日本橋《にっぽんばし》. Embedded C++ accepts kana.
 
 <h1>
   <picture>
@@ -13,11 +15,11 @@ Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://
 
 **Six Japanese voices in about 57.9 KB, including the synthesis engine.** Designed for talking objects and ESP32-S3 projects. The same C++17 engine runs in a single offline HTML file via WebAssembly.
 
-[Try the voice studio](index.html) · [Six character lines](docs/guide.html) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
+[Try the voice studio](https://chihaya369.github.io/kotone-tts/) · [Six character lines](https://chihaya369.github.io/kotone-tts/docs/guide.html) · [Same sentence, six voices](samples/Kotone-Nano-Common.wav) · [日本語](README.md)
 
 ![The six voices of Kotone Nano Studio](docs/studio.png)
 
-[Illustrated walkthrough in Japanese · 10 diagrams](docs/GALLERY.md) · [Interactive audio guide](docs/guide.html)
+[Illustrated walkthrough in Japanese · 10 diagrams](docs/GALLERY.md) · [Interactive audio guide](https://chihaya369.github.io/kotone-tts/docs/guide.html)
 
 ## Say something
 
