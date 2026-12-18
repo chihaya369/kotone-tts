@@ -5,13 +5,13 @@
   </picture>
 </h1>
 
-[音声スタジオ](https://chihaya369.github.io/kotone-tts/)　／　[研究・電子工作](https://chihaya369.github.io/kotone-tts/#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)
+[音声スタジオ](https://chihaya369.github.io/kotone-tts/)　／　[研究・電子工作](https://chihaya369.github.io/kotone-tts/#lab)　／　[モデルカード](MODEL_CARD.md)　／　[実機測定データ](checks/bench-m5.tsv)　／　[English ↓](#english)
 
 オフラインで使う場合は **Code → Download ZIP** で取得し、展開して **index.html** を開いてください。画面上部のタブで切り替えます。従来版は [Kotone-Studio.html](Kotone-Studio.html) にそのまま保存しています。
 
 **Kotone-TTS（ことね）で、日本語を話す小さな道具を作ろう。** ESP32-S3 向けの合成エンジンと6人分の声で **約57.9 KB**。発音どおりのかなから、16 kHz の音声を端末内で合成します。
 
-[ブラウザで声を作る](https://chihaya369.github.io/kotone-tts/)　·　[6人の決め台詞を聴く](https://chihaya369.github.io/kotone-tts/docs/guide.html)　·　[同じ文で比べる](samples/Kotone-Nano-Common.wav)　·　[声を聴ける図解帖](https://chihaya369.github.io/kotone-tts/docs/guide.html)　·　[図解10枚](docs/GALLERY.md)　·　[English](README.en.md)
+[6人の声を同じ文で比べる（WAV）](samples/Kotone-Nano-Common.wav)　·　[音声付き図解帖](https://chihaya369.github.io/kotone-tts/docs/guide.html)　·　[図解10枚](docs/GALLERY.md)
 
 [![小さな道具に、六人の声を。ESP32-S3 用の合成部分は6人込みで約57.9 KB。](docs/images/01-kotone.png)](docs/GALLERY.md)
 
@@ -19,7 +19,7 @@
 
 いつか、小さな人形に、毎朝違うことを話してほしい。そこで、入力した言葉をマイコン自身が声にする仕組みを作りました。ブラウザで好きな声を探して、同じ設定を電子工作に持ち込めます。
 
-オフラインでは ZIP を展開し、[index.html](index.html) の「音声付き図解」から [図解帖](https://chihaya369.github.io/kotone-tts/docs/guide.html) を開けます。図をめくりながら、決め台詞と共通文を一人ずつ再生できます。
+オフラインでは ZIP を展開し、[index.html](index.html) の「音声付き図解」から [図解帖](docs/guide.html) を開けます。図をめくりながら、決め台詞と共通文を一人ずつ再生できます。
 
 **図解から始める**　[6人と出会う](docs/GALLERY.md#voices)　·　[声を混ぜる](docs/GALLERY.md#mix)　·　[M5 の操作](docs/GALLERY.md#m5)　·　[小ささの秘密](docs/GALLERY.md#size)
 
@@ -113,3 +113,74 @@ M5StickS3 の一括合成版で、りんの **4.352秒の台詞を約0.709秒で
 Kotone-TTS 独自部分は [MIT](LICENSE) です。コードとモデルの改変・商用利用・再配布ができます。新しく生成した音声は、商用作品でも Kotone-TTS への表記は任意です。[利用例](docs/USAGE.md) と [学習用ツール・第三者コードの出典](THIRD_PARTY.md) もご覧ください。
 
 制作　[ちはや](https://github.com/chihaya369)　·　X [@chihaya_369](https://x.com/chihaya_369)　·　Kotone-TTS 0.9.3 β
+
+---
+
+## English
+
+**Kotone-TTS** is an offline Japanese text-to-speech engine for ESP32-S3 projects. The synthesis engine and all six voices fit in **57,893 bytes** on the ESP32-S3. Try a voice in your browser, save a WAV file, or export a C++17 kit for a talking clock, toy, or robot.
+
+[Open Studio](https://chihaya369.github.io/kotone-tts/) · [Research and hardware demo](https://chihaya369.github.io/kotone-tts/#lab) · [Compare all six voices (WAV)](samples/Kotone-Nano-Common.wav) · [English-only README](README.en.md)
+
+### Try a Japanese sentence
+
+The interface is in Japanese. To try it offline, select **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome. Text and audio stay on your device.
+
+1. Pick a voice in **音声スタジオ** (Studio). Paste `今日は晴れです。` (“It’s sunny today.”) into **読ませる言葉**.
+2. Press **この声を聴く** to listen, or **6人を聴き比べる** to hear the same sentence in all six voices.
+3. Use **混ぜる声** to blend in a second voice. Adjust the pitch and speed, then press **WAV保存** to save a 16 kHz, 16-bit mono WAV file.
+4. Open **研究・電子工作** to inspect the waveform and measure synthesis time in your browser. The M5StickS3 measurements appear separately below the demo.
+
+The browser and CLI use a local dictionary with 73,644 reading entries plus project-specific rules. If a name is misread, specify the reading directly, as in `日本橋《にっぽんばし》`. The input and the resulting reading can each contain up to 2,000 UTF-16 code units. The embedded engine takes phonetic kana, so the dictionary stays off the microcontroller.
+
+### Generate speech from the command line
+
+Run these commands from the repository root with Node.js 18 or later. No npm packages are required.
+
+```sh
+node cli/kotone.cjs --voice 1 --text "今日は晴れです。" --out hare.wav
+node cli/kotone.cjs --code K6-00DK1-SRGVS-TA6K --text "おかえり。" --out welcome.wav
+```
+
+In CLI order, the voices are Rin, Koharu, Sayo, Ibuki, Shigure, and Kururi. The CLI numbers them 1–6 and C++ uses IDs 0–5. [Listen to the second example’s voice in Studio](https://chihaya369.github.io/kotone-tts/#voice=K6-00DK1-SRGVS-TA6K).
+
+### Build a C++17 example
+
+To use a custom voice, select **モデル一式を保存（ZIP）** in Studio and extract the kit. Run the following commands from the extracted folder or from the repository root to try the default voice.
+
+```sh
+c++ -std=c++17 -O2 -ffp-contract=off example/say.cpp cpp/KotoneNano.cpp -o say
+./say
+```
+
+On Windows, run `.\say.exe` in PowerShell. The program overwrites `sample.wav` in the current directory.
+
+| Studio control | What it saves |
+|---|---|
+| 声ファイルを保存 | A JSON preset for further editing in Studio |
+| モデル一式を保存（ZIP） | A single-voice C++17 kit with weights, source code, an example, and the license |
+| M5用に保存 | A replacement `KotoneVoice.h` for the generic C++ build |
+
+The exported kit uses voice ID 0. Keep the original header for the [M5StickS3 demo](m5stickS3/README-M5.md), which runs a six-voice self-test. The [native engine](cpp/KotoneNano.h) produces 128 samples every 8 ms of audio and takes up to 120 UTF-16 code units per call. See the [streaming example](example/stream.cpp) for longer readings.
+
+### Memory and performance
+
+| ESP32-S3 measurement | Size |
+|---|---:|
+| Shared 8-bit weight matrices | 27,040 bytes |
+| Voice data per speaker | 2,696 bytes |
+| Engine and six voices | 57,893 bytes |
+| Engine and one custom voice | 44,401 bytes |
+| Static RAM for either build | 8,676 bytes |
+
+The [object file measurements](checks/sizes.txt) use `text + data` for code and data size and `data + bss` for static RAM. They exclude the stack, playback buffers, drivers, display, long-text helper, and browser files.
+
+In the [M5StickS3 startup test](checks/bench-m5.tsv), each voice spoke one line. The device synthesized 5.9–6.3 seconds of audio per second of processing, including pronunciation preparation and waveform checks. The streaming demo buffers 32 ms of audio before playback. Startup latency and audio dropouts on the streaming build still need hardware testing.
+
+### Research and licensing
+
+The [training notes](docs/TRAINING.md) describe how 313 synthesized utterances from 33 voices were used to train the model. The [engine walkthrough](docs/ENGINE.md) follows a Japanese sentence from pronunciation to waveform. Both documents are in Japanese. The repository includes [training examples](training/README.md) and a [voice fitting experiment](experiments/README.md). The original training corpus and teacher checkpoints are not included.
+
+Kotone’s original code, model weights, and voice presets are available under the [MIT License](LICENSE). You can use synthesized speech commercially without crediting Kotone-TTS. See the [third-party notices](THIRD_PARTY.md) for dictionary and component licenses.
+
+Created by [Chihaya](https://github.com/chihaya369) · X [@chihaya_369](https://x.com/chihaya_369) · [日本語に戻る](https://github.com/chihaya369/kotone-tts#readme)
